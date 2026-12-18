@@ -252,7 +252,7 @@
 
   /* ============ NAVIGATION ============ */
   const PAGES = [
-    ['welcome', '🏠 Home'], ['smile', '❤️ Smile'], ['compliments', '✨ Compliments'], ['laugh', '😂 Laugh Lab'],
+    ['welcome', '🏠 Home'], ['needs', '💗 Need me'], ['hug', '🧸 Hug'], ['letters', '💌 Open when'], ['coupons', '🎟️ Coupons'], ['smile', '❤️ Smile'], ['compliments', '✨ Compliments'], ['laugh', '😂 Laugh Lab'],
     ['certificate', '👑 Certificate'], ['gallery', '📸 Polaroids'], ['confidence', '💪 Confidence'], ['note', '🌸 From Varun'], ['beauty', '🌙 Moonlight'],
     ['priorities', '🏆 Priorities'], ['secret', '⚠️ Secret'], ['jar', '🍯 Happy Jar'], ['final', '💌 Dear Tannu'],
   ];

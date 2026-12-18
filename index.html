@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1d1014" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>☕ Tannu's Happy Place 💗</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,6 +43,7 @@
           <span class="tap-hint">tap for more 📸</span>
         </div>
         <div class="hero-text">
+          <p class="greeting" id="greeting" aria-live="polite"></p>
           <p class="chip">International Association of Absolutely Irresistible People™</p>
           <h1 id="hero-title" aria-label="Hey Tannu">Hey Tannu ☕</h1>
           <p class="lead">Welcome to your tiny corner of the internet. Warning: contains hot chocolate, anime, teddy bears and a suspicious amount of Varun.</p>
@@ -50,7 +53,7 @@
             <div class="daily-item"><span class="daily-label">😂 Joke of the day</span><span id="daily-joke"></span></div>
             <div class="daily-item"><span class="daily-label">💬 Quote of the day</span><span id="daily-quote"></span></div>
           </div>
-          <button class="btn btn-primary" data-go="smile">Come on in 💗</button>
+          <button class="btn btn-primary" data-go="needs">What does your heart need today? 💗</button>
         </div>
       </div>
     </section>
@@ -328,6 +331,43 @@
       </div>
     </section>
 
+
+    <section class="page" id="page-needs" data-title="Whenever you need me">
+      <div class="wrap">
+        <h2 class="title">What does your heart need today? 💗</h2>
+        <p class="subtitle">Pick whatever you're feeling. No explanations needed.</p>
+        <div class="mood-grid" id="mood-grid"></div>
+        <div class="card center" id="mood-card" hidden>
+          <div class="msg msg-big" id="mood-msg" aria-live="polite"></div>
+          <div class="btn-row"><button class="btn btn-primary" id="mood-again">Another one 💫</button><button class="btn btn-ghost" id="mood-save" aria-pressed="false">♡ Save</button></div>
+        </div>
+        <details class="card" id="favs"><summary>Saved messages (<span id="fav-n">0</span>)</summary><ul id="fav-list"></ul></details>
+        <a class="btn btn-ghost wa" id="wa" target="_blank" rel="noopener">I want to talk to Varun 💗</a>
+        <p class="fine" id="wa-note" hidden>Add a WhatsApp number in content.js to enable this button.</p>
+      </div>
+    </section>
+    <section class="page" id="page-hug" data-title="Hug machine">
+      <div class="wrap">
+        <h2 class="title">Emergency Hug Delivery! 🧸</h2>
+        <div class="card center"><i class="doll bob" id="hug-bear" data-doll="bear" data-fur="brown" data-acc="heart" style="--w:110px"></i>
+          <div class="msg msg-big" id="hug-msg" aria-live="polite">Press the button for one hug.</div>
+          <button class="btn btn-big" id="hug-btn">🤗 Send me a hug</button></div>
+      </div>
+    </section>
+    <section class="page" id="page-letters" data-title="Open when">
+      <div class="wrap">
+        <h2 class="title">Little letters for little moments 💌</h2>
+        <div id="letters"></div>
+      </div>
+    </section>
+    <section class="page" id="page-coupons" data-title="Coupons">
+      <div class="wrap">
+        <h2 class="title">Love Coupons 🎟️</h2>
+        <p class="subtitle">Invitations and playful promises, not bookings.</p>
+        <div id="coupons"></div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="bottombar">
@@ -336,6 +376,8 @@
     <button class="nav-btn" id="next-btn">Next →</button>
   </footer>
 
+  <script src="content.js"></script>
   <script src="script.js"></script>
+  <script src="extra.js"></script>
 </body>
 </html>
