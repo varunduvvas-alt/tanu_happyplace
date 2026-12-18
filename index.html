@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d1014" />
+  <title>☕ Tannu's Happy Place 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="tannu.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="petals" aria-hidden="true"></div>
+  <div id="fx" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button class="logo" data-go="welcome">☕ Tannu's Happy Place</button>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu" aria-label="Pages"></nav>
+  </header>
+
+  <main>
+
+    <!-- 1. WELCOME -->
+    <section class="page" id="page-welcome" data-title="Home">
+      <div class="hero">
+        <div class="arch-wrap" id="hero-photo" role="button" tabindex="0" aria-label="Tap to see more photos of Tannu">
+          <div class="arch">
+            <img class="ph is-on" src="tannu.jpg" alt="Tannu" width="640" height="1138" fetchpriority="high" decoding="async" style="object-position:50% 20%" />
+            <img class="ph" data-src="tannu2.jpg" alt="Tannu" width="640" height="1138" decoding="async" style="object-position:62% 16%" />
+            <img class="ph" data-src="tannu3.jpg" alt="Tannu" width="640" height="1138" decoding="async" style="object-position:30% 38%" />
+          </div>
+          <span class="spark s1" aria-hidden="true">✨</span><span class="spark s2" aria-hidden="true">✨</span><span class="spark s3" aria-hidden="true">💫</span>
+          <span class="arch-badge" aria-hidden="true">☕</span>
+          <i class="doll hero-bear waving bob" data-doll="bear" data-acc="heart" style="--w:96px"></i>
+          <span class="rise" aria-hidden="true"><i>💗</i><i>💗</i><i>💗</i></span>
+          <span class="tap-hint">tap for more 📸</span>
+        </div>
+        <div class="hero-text">
+          <p class="chip">International Association of Absolutely Irresistible People™</p>
+          <h1 id="hero-title" aria-label="Hey Tannu">Hey Tannu ☕</h1>
+          <p class="lead">Welcome to your tiny corner of the internet. Warning: contains hot chocolate, anime, teddy bears and a suspicious amount of Varun.</p>
+          <p class="stamp">Certified by the Ministry of People Hopelessly Fond of Tannu™</p>
+          <div class="daily">
+            <div class="daily-item"><span class="daily-label">✨ Compliment of the day</span><span id="daily-compliment"></span></div>
+            <div class="daily-item"><span class="daily-label">😂 Joke of the day</span><span id="daily-joke"></span></div>
+            <div class="daily-item"><span class="daily-label">💬 Quote of the day</span><span id="daily-quote"></span></div>
+          </div>
+          <button class="btn btn-primary" data-go="smile">Come on in 💗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SMILE -->
+    <section class="page" id="page-smile" data-title="Smile">
+      <div class="wrap">
+        <h2 class="title">Emergency Smile Station 🚨</h2>
+        <p class="subtitle">One tap and your smile is guaranteed. Money back if not (there is no money).</p>
+        <div class="card center">
+          <div class="trio">
+            <i class="doll bob waving" data-doll="bear" data-fur="pink" data-acc="bow" style="--w:70px"></i>
+            <img class="avatar" src="face2.jpg" alt="Tannu" width="110" height="110" loading="lazy" decoding="async" />
+            <i class="doll bob" data-doll="bunny" data-fur="cream" data-acc="bow" style="--w:70px"></i>
+          </div>
+          <button class="btn btn-big" id="smile-btn"><span>💗</span> I NEED A SMILE <span>💗</span></button>
+          <div class="msg" id="smile-msg" aria-live="polite"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="surprise-btn">🎲 Surprise me</button>
+          <button class="btn btn-ghost" id="mood-btn">🌈 Mood booster</button>
+        </div>
+        <div class="msg card" id="surprise-msg" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <!-- 3. COMPLIMENTS -->
+    <section class="page" id="page-compliments" data-title="Compliments">
+      <div class="wrap">
+        <h2 class="title">Compliment Generator ✨</h2>
+        <p class="subtitle">Because you should hear nice things every day. Especially from me.</p>
+        <div class="peek-wrap">
+          <i class="doll peek waving" data-doll="bear" data-fur="choco" data-acc="none" style="--w:74px"></i>
+          <div class="card center">
+            <img class="avatar" src="face3.jpg" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
+            <div class="msg msg-big" id="compliment-msg" aria-live="polite">Tap the button and receive your compliment 🌸</div>
+            <button class="btn btn-primary" id="compliment-btn">Generate compliment 💫</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LAUGH LAB -->
+    <section class="page" id="page-laugh" data-title="Laugh Lab">
+      <div class="wrap">
+        <h2 class="title">Tannu's Laugh Lab 😂</h2>
+        <p class="subtitle">Prescribing giggles since forever</p>
+        <div class="card center lab-card">
+          <i class="doll bob" data-doll="bear" data-fur="brown" data-acc="mug" style="--w:92px"></i>
+          <div class="msg msg-big" id="joke-msg" aria-live="polite">Pick a prescription below 👇</div>
+        </div>
+        <div class="lab-btns">
+          <button class="btn btn-ghost" data-joke="joke">🤣 Emergency joke</button>
+          <button class="btn btn-ghost" data-joke="choc">☕ Emergency hot chocolate</button>
+          <button class="btn btn-ghost" data-joke="anime">🎌 Emergency anime</button>
+          <button class="btn btn-ghost" data-joke="flirt">😏 Emergency flirt</button>
+          <button class="btn btn-ghost" data-joke="chaos">🎭 Emergency chaos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CERTIFICATE -->
+    <section class="page" id="page-certificate" data-title="Certificate">
+      <div class="wrap">
+        <h2 class="title">Official Certificate 👑</h2>
+        <div class="cert">
+          <div class="cert-crown" aria-hidden="true">👑</div>
+          <p class="cert-top">✦ Official Certificate ✦</p>
+          <p class="cert-small">This certifies that</p>
+          <p class="cert-name">TANNU</p>
+          <p class="cert-desc">is officially the Queen of Hot Chocolate, Main Character of every anime she watches, and the reason Varun checks his phone twice as much.</p>
+          <p class="cert-line">— ✦ — ✦ — ✦ —</p>
+          <div class="cert-row"><span>Valid until</span><b>Forever &amp; always 🌸</b></div>
+          <div class="cert-row"><span>Renewal fee</span><b>1 smile + 1 hot chocolate (Varun pays) ☕</b></div>
+          <p class="cert-sign">Certified by love &amp; the universe 💗</p>
+        </div>
+        <div class="dance-row">
+          <i class="doll dance" data-doll="bear" data-fur="brown" data-acc="crown" style="--w:74px"></i>
+          <i class="doll dance d2" data-doll="bunny" data-fur="lilac" data-acc="bow" style="--w:74px"></i>
+          <i class="doll dance" data-doll="bear" data-fur="pink" data-acc="pom" style="--w:74px"></i>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" id="confetti-btn">🎉 Celebrate!</button></div>
+      </div>
+    </section>
+
+    <!-- 6. POLAROIDS -->
+    <section class="page" id="page-gallery" data-title="Polaroids">
+      <div class="wrap">
+        <h2 class="title">Tannu's Polaroid Wall 📸</h2>
+        <p class="subtitle">Evidence that she's ridiculously photogenic. Tap a polaroid to make it swing.</p>
+        <div class="wall">
+          <div class="string" aria-hidden="true"></div>
+          <figure class="pola" style="--r:-3deg">
+            <i class="pin" aria-hidden="true"></i>
+            <img data-src="tannu3.jpg" alt="Tannu hiding behind a book" width="640" height="800" loading="lazy" decoding="async" style="object-position:30% 40%" />
+            <figcaption>Exhibit A: hiding behind a book and still the most distracting thing in the room. 📚</figcaption>
+          </figure>
+          <figure class="pola" style="--r:2.5deg">
+            <i class="pin" aria-hidden="true"></i>
+            <img data-src="tannu.jpg" alt="Tannu" width="640" height="800" loading="lazy" decoding="async" style="object-position:50% 20%" />
+            <figcaption>Exhibit B: the look that turns a normal day into a special episode. 🎌</figcaption>
+          </figure>
+          <figure class="pola" style="--r:-2deg">
+            <i class="pin" aria-hidden="true"></i>
+            <img data-src="tannu2.jpg" alt="Tannu at night" width="640" height="800" loading="lazy" decoding="async" style="object-position:62% 16%" />
+            <figcaption>Exhibit C: even the street lights are jealous. Honestly, so is the moon. 🌙</figcaption>
+          </figure>
+        </div>
+        <div class="dance-row">
+          <i class="doll bob waving" data-doll="bunny" data-fur="cream" data-acc="heart" style="--w:76px"></i>
+          <i class="doll bob" data-doll="bear" data-fur="brown" data-acc="bow" style="--w:76px"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONFIDENCE -->
+    <section class="page" id="page-confidence" data-title="Confidence">
+      <div class="wrap">
+        <h2 class="title">For the days you doubt yourself ✨</h2>
+        <p class="subtitle">Read these slowly. Breathe. Every word is meant.</p>
+        <div class="conf-grid">
+          <p class="card conf">You don't need everything figured out. You're already doing better than you think.</p>
+          <p class="card conf">Progress is still progress, even when it's tiny. Even a hot chocolate break counts.</p>
+          <p class="card conf">You've survived every hard day so far. That's a 100% record. Iconic.</p>
+          <p class="card conf">Your value doesn't drop because you had a bad day. You're still the whole package.</p>
+          <p class="card conf">You're stronger than your thoughts say. Main characters always are.</p>
+          <p class="card conf">Rest is not giving up. Even anime heroes get a filler episode.</p>
+          <p class="card conf">You're allowed to take up space and shine. Please never dim it for anyone.</p>
+          <p class="card conf">Being kind to yourself isn't weakness. It's wisdom. And honestly, it looks good on you.</p>
+          <p class="card conf">You don't have to be perfect to be loved. You already make it look effortless.</p>
+          <p class="card conf">Today is hard? Okay. You've handled hard before. And you're cuter than the problem.</p>
+        </div>
+        <div class="hug-row">
+          <img class="avatar" src="face1.jpg" alt="Tannu" width="100" height="100" loading="lazy" decoding="async" />
+          <i class="doll bob" data-doll="bear" data-fur="choco" data-acc="heart" style="--w:84px"></i>
+          <span class="bubble">Free bear hug, delivered. 🤗<br /><small>(tap me)</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FROM VARUN -->
+    <section class="page" id="page-note" data-title="From Varun">
+      <div class="wrap">
+        <h2 class="title">A note from Varun 🌸</h2>
+        <div class="peek-wrap">
+          <i class="doll peek" data-doll="bunny" data-fur="cream" data-acc="none" style="--w:72px"></i>
+          <div class="card note">
+            <img class="avatar" src="face2.jpg" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
+            <p>Okay, so I made this whole website. Yes, for you. No, I'm not going to pretend it was casual.</p>
+            <p>Talking to you has quietly become one of my favourite parts of the day.</p>
+            <p>You make boring days feel lighter and ordinary days feel a bit more fun.</p>
+            <p>Never underestimate your smile. It genuinely does something to people. (To me. It does something to me.)</p>
+            <p>Whatever's going on, you deserve every good thing coming your way.</p>
+            <p>I'm really glad you exist, Tannu. And I'm really glad I get to know you.</p>
+            <p class="sig">— Varun, your biggest fan (and chief hot chocolate supplier) 💗</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BEAUTY -->
+    <section class="page page-night" id="page-beauty" data-title="Moonlight">
+      <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="moon-art">
+          <div class="moon" aria-hidden="true"></div>
+          <div class="arch arch-sm"><img src="tannu2.jpg" alt="Tannu" width="640" height="1138" loading="lazy" decoding="async" style="object-position:62% 16%" /></div>
+          <i class="doll star-bear bob" data-doll="bear" data-fur="cream" data-acc="bow" style="--w:70px"></i>
+        </div>
+        <div class="card center night-card">
+          <h2 class="title">Why are you this pretty, Tannu? 😍</h2>
+          <p class="night-text">The moon is jealous that you're out here glowing without even trying.</p>
+          <p class="night-text">It followed the earth its whole life,<br />and then you showed up and stole the show. 🌙</p>
+          <p class="night-text">Even the stars are whispering about you. I'm just the one brave enough to say it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PRIORITIES -->
+    <section class="page" id="page-priorities" data-title="Priorities">
+      <div class="wrap">
+        <h2 class="title">Tannu's Priority List 🏆</h2>
+        <p class="subtitle">An official, scientifically verified ranking of Tannu's most important things</p>
+
+        <div class="prio-list" id="prio-list">
+          <div class="prio" id="prio-hot" data-key="hot">
+            <span class="rank"></span><span class="prio-emoji">☕</span>
+            <div class="prio-body"><b>Hot Chocolate</b><span>The undisputed champion. Warm, sweet, comforting. Not up for debate.</span></div>
+          </div>
+          <div class="prio" id="prio-anime" data-key="anime">
+            <span class="rank"></span><span class="prio-emoji">🎌</span>
+            <div class="prio-body"><b>Anime</b><span>Will pause her life for it. Has opinions about every character. Do not spoil.</span></div>
+          </div>
+          <div class="prio" id="prio-khushi" data-key="khushi">
+            <span class="rank"></span><span class="prio-emoji">🌸</span>
+            <div class="prio-body"><b>Khushi</b><span>The best friend. Knows everything. Could expose Varun at any moment.</span></div>
+          </div>
+          <div class="prio prio-varun" id="prio-varun" data-key="varun">
+            <span class="rank"></span><span class="prio-emoji">🧍</span>
+            <div class="prio-body"><b>Varun <em id="varun-tag">(currently #4)</em></b><span id="varun-desc"></span></div>
+          </div>
+        </div>
+
+        <div class="climb">
+          <div class="climb-top">
+            <i class="doll cheer" id="cheer-bear" data-doll="bear" data-fur="pink" data-acc="pom" style="--w:48px"></i>
+            <p class="climb-tip" id="climb-tip" aria-live="polite"></p>
+          </div>
+          <div class="climb-row">
+            <div class="bar" role="progressbar" aria-label="Varun's progress to number one"><div class="bar-fill" id="bar-fill"></div><span class="bar-pct" id="bar-pct">4%</span></div>
+            <button class="btn btn-primary" id="climb-btn">⬆️ Help Varun climb</button>
+          </div>
+        </div>
+
+        <p class="fine card">⚖️ <b>Official disclaimer:</b> This ranking is legally binding. Hot chocolate keeps its crown. Anime is eternal. Khushi is irreplaceable. Varun accepts #4 with dignity and a very detailed plan.<br /><br />📋 <b>Varun's strategy:</b> show up with hot chocolate, watch whatever anime she picks, and be nice to Khushi. Zero shortcuts.</p>
+      </div>
+    </section>
+
+    <!-- 11. SECRET -->
+    <section class="page" id="page-secret" data-title="Secret">
+      <div class="wrap">
+        <h2 class="title">You found it 🫢</h2>
+        <div class="peek-wrap">
+          <i class="doll peek peek-c" data-doll="bear" data-fur="brown" data-acc="none" style="--w:74px"></i>
+          <div class="card center">
+            <button class="btn btn-danger" id="secret-btn">⚠️ DO NOT PRESS ⚠️</button>
+            <ul class="secret-log" id="secret-log" aria-live="polite"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. JAR -->
+    <section class="page" id="page-jar" data-title="Happy Jar">
+      <div class="wrap">
+        <h2 class="title">The Happy Jar 🍯</h2>
+        <p class="subtitle">Open it whenever you need a little something</p>
+        <div class="card center">
+          <div class="jar-row">
+            <i class="doll bob" data-doll="bunny" data-fur="lilac" data-acc="none" style="--w:66px"></i>
+            <button class="jar" id="jar" aria-label="Open the happy jar">🍯</button>
+            <i class="doll bob" data-doll="bear" data-fur="brown" data-acc="none" style="--w:66px"></i>
+          </div>
+          <div class="msg msg-big" id="jar-msg" aria-live="polite">Tap the jar 👆</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FINAL -->
+    <section class="page" id="page-final" data-title="Dear Tannu">
+      <div class="wrap">
+        <div class="card final">
+          <img class="avatar" src="face3.jpg" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
+          <h2 class="title">Dear Tannu 💗</h2>
+          <p>Whenever you feel sad,</p>
+          <p>stressed,</p>
+          <p>tired,</p>
+          <p>or just need a smile…</p>
+          <p class="final-big">Come back here.</p>
+          <p>You are <b>important</b>.</p>
+          <p>You are <b>wonderful</b>.</p>
+          <p>You are <b>the best part of someone's day</b>. (Hi, it's me.)</p>
+          <p>You light up every room, every chat, every ordinary Tuesday.</p>
+          <p class="final-queen">And you'll always be Queen Tannu 👑</p>
+          <div class="hug" id="hug">
+            <i class="doll hug-l" data-doll="bear" data-fur="brown" data-acc="none" style="--w:84px"></i>
+            <span class="big-heart" aria-hidden="true">💗</span>
+            <i class="doll hug-r" data-doll="bunny" data-fur="cream" data-acc="bow" style="--w:84px"></i>
+          </div>
+          <p class="ps">P.S. The next hot chocolate is on me. You pick the place. ☕</p>
+          <button class="btn btn-primary" id="yes-btn">I'm in for hot chocolate ☕</button>
+          <p class="msg" id="yes-msg" aria-live="polite"></p>
+          <p class="sig">— Varun 💗</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bottombar">
+    <button class="nav-btn" id="prev-btn">← Back</button>
+    <span class="nav-label" id="nav-label"></span>
+    <button class="nav-btn" id="next-btn">Next →</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
