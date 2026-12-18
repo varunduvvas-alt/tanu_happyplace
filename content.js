@@ -1,7 +1,7 @@
 /* ===== EDIT ME: all of Varun's words live here. No other file needs touching. ===== */
 window.TANNU = {
-  // Put the real number with country code, digits only (e.g. "917396196179"). Left empty on purpose.
-  whatsappNumber: "917396196179",
+  // Put the real number with country code, digits only (e.g. "91XXXXXXXXXX"). Left empty on purpose.
+  whatsappNumber: "",
   whatsappText: "Hey Varun, I could use a little attention right now 🥺💗",
   greetings: {
     morning: ["Good morning, sunshine. I hope today is as lovely as you are.", "Morning, Tannu. Small reminder: water first, then world domination."],

@@ -489,3 +489,20 @@ main{position:relative;z-index:1}
 
 @media (prefers-reduced-motion:reduce){.fl,.orb,#bg::before{animation:none!important}.fl{display:none}.tw{animation:none;opacity:.5}html{scroll-behavior:auto}}
 .night-card .fine,.page-night .fine{color:#eadcf7}
+
+/* =====================================================
+   v3.1: plush pals, doll speech bubbles, wagging tails
+   ===================================================== */
+.doll .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: tailWag 1.1s ease-in-out infinite alternate; }
+@keyframes tailWag { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+.doll.petted { animation: pet .28s ease-in-out infinite alternate !important; transform-origin: 50% 100%; }
+@keyframes pet { from { transform: scale(1.04, .96) rotate(-2deg); } to { transform: scale(.97, 1.05) rotate(2deg); } }
+.doll-say { position: fixed; z-index: 65; pointer-events: none; opacity: 0; transform: translate(-50%, 0); white-space: nowrap; padding: 6px 12px; border-radius: 16px; background: #fff; color: var(--plum, #7a2a4a); border: 2px solid #ffc1d4; box-shadow: 0 6px 16px rgba(201, 63, 107, .22); font: 800 .85rem/1.2 var(--sans, 'Nunito', system-ui, sans-serif); }
+.doll-say::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px; margin-left: -5px; background: #fff; border-right: 2px solid #ffc1d4; border-bottom: 2px solid #ffc1d4; transform: rotate(45deg); }
+.pals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+.pal { margin: 0; padding: 14px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 8px 22px rgba(176, 96, 130, .12); }
+.pal:nth-child(even) .doll { animation-delay: -1.2s; }
+.pal figcaption { font: 800 .95rem var(--serif); color: var(--plum); }
+@media (min-width: 560px) { .pals { grid-template-columns: repeat(4, 1fr); } }
+.pola:nth-child(5) { animation-delay: -4.3s; }
+@media (prefers-reduced-motion: reduce) { .doll .tail { animation: none !important; } }

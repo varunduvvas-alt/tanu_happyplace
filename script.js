@@ -240,6 +240,7 @@
   const IMG = {
     heart: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21C5 15 2 11 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 11 19 15 12 21z" fill="#ff8fb4"/></svg>'),
     heartL: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21C5 15 2 11 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 11 19 15 12 21z" fill="#c8afeb"/></svg>'),
+    heartR: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21C5 15 2 11 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 11 19 15 12 21z" fill="#ff5c8a"/></svg>'),
     petal: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1C20 7 21 15 12 23 3 15 4 7 12 1z" fill="#ffb3c8"/></svg>'),
     spark: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#e9c97a"/></svg>'),
     star: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="10" fill="#d9c4ff" opacity=".4"/></svg>'),
@@ -247,19 +248,20 @@
   };
   // [className, image, count, minSize, maxSize]
   const THEMES = {
-    home:      [['orb', null, 3, 180, 260], ['fl', 'heart', 7, 14, 26], ['tw', 'spark', 8, 10, 18]],
-    feel:      [['orb lav', null, 3, 200, 280], ['fl fall', 'petal', 8, 12, 20], ['fl', 'dot', 8, 5, 9]],
-    notes:     [['orb', null, 2, 180, 240], ['fl', 'heart', 10, 9, 15], ['tw', 'spark', 8, 10, 16]],
-    fun:       [['orb lav', null, 2, 180, 240], ['fl', 'heart', 8, 14, 26], ['fl', 'heartL', 3, 12, 20], ['tw', 'spark', 8, 10, 18]],
-    universe:  [['orb', null, 2, 180, 240], ['fl', 'dot', 9, 5, 10], ['fl fall', 'petal', 3, 12, 18], ['tw', 'spark', 5, 10, 16]],
-    surprises: [['orb lav', null, 3, 200, 280], ['fl', 'dot', 8, 5, 10], ['tw', 'star', 14, 8, 14], ['tw', 'spark', 5, 12, 18]],
+    home:      [['orb', null, 3, 180, 260], ['fl', 'heart', 16, 14, 30], ['fl', 'heartR', 8, 10, 20], ['fl', 'heartL', 4, 12, 22], ['tw', 'spark', 8, 10, 18]],
+    feel:      [['orb lav', null, 3, 200, 280], ['fl', 'heart', 10, 12, 24], ['fl', 'heartR', 5, 10, 18], ['fl fall', 'petal', 8, 12, 20], ['fl', 'dot', 6, 5, 9]],
+    notes:     [['orb', null, 2, 180, 240], ['fl', 'heart', 18, 10, 24], ['fl', 'heartR', 8, 10, 18], ['tw', 'spark', 8, 10, 16]],
+    fun:       [['orb lav', null, 2, 180, 240], ['fl', 'heart', 16, 14, 28], ['fl', 'heartL', 5, 12, 22], ['fl', 'heartR', 8, 10, 20], ['tw', 'spark', 8, 10, 18]],
+    universe:  [['orb', null, 2, 180, 240], ['fl', 'heart', 10, 12, 24], ['fl', 'heartR', 5, 10, 18], ['fl', 'dot', 6, 5, 10], ['fl fall', 'petal', 3, 12, 18], ['tw', 'spark', 5, 10, 16]],
+    surprises: [['orb lav', null, 3, 200, 280], ['fl', 'heartL', 8, 12, 24], ['fl', 'heart', 10, 12, 24], ['fl', 'heartR', 4, 10, 18], ['tw', 'star', 14, 8, 14], ['tw', 'spark', 5, 12, 18]],
   };
+
   const bgEl = $('#bg');
   const rnd = (a, b) => a + Math.random() * (b - a);
   function setTheme(name) {
     document.body.dataset.theme = name;
     bgEl.querySelectorAll('.orb,.fl,.tw').forEach(n => n.remove());
-    const cut = isSmall ? 0.7 : 1;
+    const cut = isSmall ? 0.75 : 1;
     (THEMES[name] || THEMES.home).forEach(([cls, img, n, lo, hi]) => {
       for (let i = 0; i < Math.round(n * cut); i++) {
         const e = document.createElement('span'), st = e.style;
@@ -283,7 +285,7 @@
     ['notes', '💌', 'Love Notes', [['compliments', 'Compliments ✨'], ['letters', 'Open When 💌'], ['note', 'From Varun 🌸'], ['notice', 'Things I Notice 👀'], ['final', 'Dear Tannu 💗']]],
     ['fun', '✨', 'Fun & Flirty', [['laugh', 'Laugh Lab 😂'], ['flirty', 'Flirty Corner 😏'], ['wyr', 'Would You Rather 🤔'], ['dates', 'Imaginary Dates 🌙'], ['priorities', 'Priority List 🏆'], ['secret', 'Secret ⚠️']]],
     ['universe', '📸', 'Our Universe', [['gallery', 'Polaroids 📸'], ['beauty', 'Moonlight 🌙'], ['certificate', 'Queen Tannu 👑']]],
-    ['surprises', '🎁', 'Surprises', [['jar', 'Happy Jar 🍯'], ['coupons', 'Love Coupons 🎟️'], ['midnight', 'Midnight 🌙']]],
+    ['surprises', '🎁', 'Surprises', [['jar', 'Happy Jar 🍯'], ['pals', 'Plush Pals 🐾'], ['coupons', 'Love Coupons 🎟️'], ['midnight', 'Midnight 🌙']]],
   ];
   const nav = $('#nav');
   PAGES.forEach(([id, ico, label, tabs]) => {
@@ -388,26 +390,26 @@
 
   /* ============ PRIORITIES + VARUN'S CLIMB ============ */
   const list = $('#prio-list'), varun = $('#prio-varun');
-  const defaultOrder = ['hot', 'anime', 'khushi', 'varun'];
+  const defaultOrder = ['khushi', 'hot', 'anime', 'varun'];
   const medals = { 1: '🥇 #1', 2: '🥈 #2', 3: '🥉 #3', 4: '#4' };
   const tips = [
-    'Currently stuck behind Khushi. Plotting. 🕵️', 'Warming up. Stretching. Rehearsing a smooth line.',
-    'Brought snacks. Khushi is watching closely.', "Khushi's eyebrow just went up. That's progress.",
+    'Currently stuck at the bottom. Plotting. 🕵️', 'Warming up. Stretching. Rehearsing a smooth line.',
     'Learning anime names. Pronouncing them wrong, but trying.', 'Anime is looking nervous. Varun is closing in.',
-    'Hot chocolate order memorised. Extra marshmallows. 🍫', 'Even Hot Chocolate is sweating a little. ☕',
-    'Almost there. Varun is out of breath but smiling.', 'One more push. The crown is within reach. 👑',
+    'Watching one more episode "for research". 🎌', 'Hot chocolate order memorised. Extra marshmallows. 🍫',
+    'Even Hot Chocolate is sweating a little. ☕', 'Brought snacks for Khushi. She is watching closely.',
+    "Khushi's eyebrow just went up. That's progress.", 'One more push. The crown is within reach. 👑',
     "#1. Varun has been informed. He is not calm. 😳",
   ];
   const rankMsg = {
-    3: 'Overtook Khushi! She has been notified and is… tolerating it. 🌸',
-    2: 'Overtook Anime! Even the opening song paused. 🎌',
-    1: "Overtook Hot Chocolate?! Okay, it's a tie. Varun is #1 for now. Hot chocolate has requested a rematch. ☕👑",
+    3: 'Overtook Anime! Even the opening song paused. 🎌',
+    2: 'Overtook Hot Chocolate! It spilled a little. ☕',
+    1: "Overtook Khushi?! She has been notified and is… tolerating it. Varun is #1 for now. She has requested a rematch. 🌸👑",
   };
   const varunDesc = {
-    4: 'Working his way up. Slowly. Against hot chocolate, anime and Khushi.',
-    3: "Passed Khushi. She's pretending not to notice.",
-    2: 'Ahead of anime now. Legend says this has never happened.',
-    1: 'Number one (this week). Hot chocolate has asked for a rematch.',
+    4: 'Working his way up. Slowly. Against Khushi, hot chocolate and anime.',
+    3: 'Passed anime. The opening song paused out of respect.',
+    2: 'Ahead of hot chocolate now. Legend says this has never happened.',
+    1: 'Number one (this week). Khushi has asked for a rematch.',
   };
   let progress = 4;
   const rankOf = p => (p >= 100 ? 1 : p >= 67 ? 2 : p >= 34 ? 3 : 4);
@@ -473,28 +475,56 @@
   resetClimb();
 
 
-  /* ============ DOLLS (inline SVG teddy bears + bunnies) ============ */
+  /* ============ DOLLS (inline SVG: bear, bunny, cat, puppy, panda, penguin, fox, owl) ============ */
+  // preset = [fur, belly, inner ear / pads, bow, detail colour]
   const PRESETS = {
-    brown: ['#d9a06b', '#f7dcc0', '#f1b3a0', '#ff6f9d'],
-    choco: ['#a8683f', '#e9c9a6', '#e0a08a', '#ff6f9d'],
-    pink:  ['#ffb3c8', '#ffe6ee', '#ff8fb4', '#b9a3ff'],
-    cream: ['#fff0e2', '#ffffff', '#ffc1d4', '#ff6f9d'],
-    lilac: ['#cdbdff', '#f1ebff', '#ffc1d4', '#ff6f9d'],
+    brown:    ['#d9a06b', '#f7dcc0', '#f1b3a0', '#ff6f9d', '#a8683f'],
+    choco:    ['#a8683f', '#e9c9a6', '#e0a08a', '#ff6f9d', '#6e3f22'],
+    pink:     ['#ffb3c8', '#ffe6ee', '#ff8fb4', '#b9a3ff', '#e58aa9'],
+    cream:    ['#fff0e2', '#ffffff', '#ffc1d4', '#ff6f9d', '#e6c9a8'],
+    lilac:    ['#cdbdff', '#f1ebff', '#ffc1d4', '#ff6f9d', '#a38fe0'],
+    orange:   ['#f5a55c', '#fff0dc', '#ffb3b3', '#ff6f9d', '#c9702e'],
+    gray:     ['#b9c0cc', '#f2f4f8', '#ffc1d4', '#ff6f9d', '#7d8697'],
+    black:    ['#3d3a4a', '#8a8699', '#ffb3c8', '#ff6f9d', '#23212c'],
+    white:    ['#ffffff', '#fff5f7', '#ffc1d4', '#ff6f9d', '#e8dfe3'],
+    tan:      ['#e3b27a', '#fff2dd', '#f1b3a0', '#ff6f9d', '#a8683f'],
+    navy:     ['#4b5a82', '#ffffff', '#ffb3c8', '#ff6f9d', '#2f3a5c'],
+    owlbrown: ['#b98a5e', '#f3dfc3', '#e6b98f', '#ff6f9d', '#7e5636'],
   };
+  const DEFAULT_FUR = { bear: 'brown', bunny: 'cream', cat: 'orange', puppy: 'tan', panda: 'white', penguin: 'navy', fox: 'orange', owl: 'owlbrown' };
   function dollSVG(kind, acc, fur) {
-    const [f, b, ie, bow] = PRESETS[fur] || PRESETS.brown;
-    const bunny = kind === 'bunny', raised = acc === 'pom';
-    const ears = bunny
-      ? `<ellipse cx="42" cy="20" rx="10" ry="28" fill="${f}"/><ellipse cx="42" cy="23" rx="5" ry="19" fill="${ie}"/>` +
-        `<ellipse cx="78" cy="20" rx="10" ry="28" fill="${f}"/><ellipse cx="78" cy="23" rx="5" ry="19" fill="${ie}"/>`
-      : `<circle cx="30" cy="30" r="16" fill="${f}"/><circle cx="30" cy="30" r="8" fill="${ie}"/>` +
-        `<circle cx="90" cy="30" r="16" fill="${f}"/><circle cx="90" cy="30" r="8" fill="${ie}"/>`;
+    const P = PRESETS[fur] || PRESETS[DEFAULT_FUR[kind]] || PRESETS.brown;
+    const f = P[0], b = P[1], ie = P[2], bow = P[3];
+    const d = kind === 'panda' ? '#2b2b33' : P[4];
+    const limb = kind === 'panda' ? d : f;
+    const foot = (kind === 'penguin' || kind === 'owl') ? '#ffb347' : limb;
+    const raised = acc === 'pom';
+    const bunny = kind === 'bunny';
+
+    // ears
+    let ears = '';
+    if (kind === 'bear') ears = `<circle cx="30" cy="30" r="16" fill="${f}"/><circle cx="30" cy="30" r="8" fill="${ie}"/><circle cx="90" cy="30" r="16" fill="${f}"/><circle cx="90" cy="30" r="8" fill="${ie}"/>`;
+    if (bunny) ears = `<ellipse cx="42" cy="20" rx="10" ry="28" fill="${f}"/><ellipse cx="42" cy="23" rx="5" ry="19" fill="${ie}"/><ellipse cx="78" cy="20" rx="10" ry="28" fill="${f}"/><ellipse cx="78" cy="23" rx="5" ry="19" fill="${ie}"/>`;
+    if (kind === 'cat') ears = `<path d="M22 46 L30 8 L54 24 Z" fill="${f}" stroke="${f}" stroke-width="6" stroke-linejoin="round"/><path d="M31 38 L33 21 L45 28 Z" fill="${ie}"/><path d="M98 46 L90 8 L66 24 Z" fill="${f}" stroke="${f}" stroke-width="6" stroke-linejoin="round"/><path d="M89 38 L87 21 L75 28 Z" fill="${ie}"/>`;
+    if (kind === 'fox') ears = `<path d="M22 50 L32 4 L58 26 Z" fill="${f}" stroke="${f}" stroke-width="6" stroke-linejoin="round"/><path d="M31 42 L34 17 L48 28 Z" fill="${d}"/><path d="M98 50 L88 4 L62 26 Z" fill="${f}" stroke="${f}" stroke-width="6" stroke-linejoin="round"/><path d="M89 42 L86 17 L72 28 Z" fill="${d}"/>`;
+    if (kind === 'panda') ears = `<circle cx="30" cy="30" r="15" fill="${d}"/><circle cx="90" cy="30" r="15" fill="${d}"/>`;
+    if (kind === 'owl') ears = `<path d="M26 42 L30 8 L56 24 Z" fill="${f}" stroke="${f}" stroke-width="5" stroke-linejoin="round"/><path d="M94 42 L90 8 L64 24 Z" fill="${f}" stroke="${f}" stroke-width="5" stroke-linejoin="round"/>`;
+
+    // tails (drawn behind the body, they wag)
+    let tail = '';
+    if (kind === 'cat') tail = `<path class="tail" d="M88 134 C114 134 120 104 106 92" stroke="${f}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    if (kind === 'puppy') tail = `<path class="tail" d="M90 130 Q112 126 108 104" stroke="${f}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+    if (kind === 'fox') tail = `<g class="tail"><ellipse cx="107" cy="106" rx="13" ry="28" transform="rotate(28 107 106)" fill="${f}"/><ellipse cx="115" cy="90" rx="9" ry="10" transform="rotate(28 115 90)" fill="#fff"/></g>`;
+
+    // arms
     const armL = raised
-      ? `<ellipse cx="20" cy="94" rx="9" ry="19" transform="rotate(-35 20 94)" fill="${f}"/>`
-      : `<ellipse cx="27" cy="106" rx="10" ry="20" transform="rotate(18 27 106)" fill="${f}"/>`;
+      ? `<ellipse cx="20" cy="94" rx="9" ry="19" transform="rotate(-35 20 94)" fill="${limb}"/>`
+      : `<ellipse cx="27" cy="106" rx="10" ry="20" transform="rotate(18 27 106)" fill="${limb}"/>`;
     const armR = raised
-      ? `<g class="arm-r"><ellipse cx="100" cy="94" rx="9" ry="19" transform="rotate(35 100 94)" fill="${f}"/></g>`
-      : `<g class="arm-r"><ellipse cx="93" cy="106" rx="10" ry="20" transform="rotate(-18 93 106)" fill="${f}"/></g>`;
+      ? `<g class="arm-r"><ellipse cx="100" cy="94" rx="9" ry="19" transform="rotate(35 100 94)" fill="${limb}"/></g>`
+      : `<g class="arm-r"><ellipse cx="93" cy="106" rx="10" ry="20" transform="rotate(-18 93 106)" fill="${limb}"/></g>`;
+
+    // accessories
     let extra = '';
     if (acc === 'bow') extra = `<path d="M60 99 L44 90 L44 108 Z" fill="${bow}"/><path d="M60 99 L76 90 L76 108 Z" fill="${bow}"/><circle cx="60" cy="99" r="5" fill="#fff" opacity=".85"/>`;
     if (acc === 'heart') extra = `<path class="heart-held" d="M60 130 C42 116 45 100 60 108 C75 100 78 116 60 130Z" fill="#ff4f86"/>`;
@@ -502,19 +532,39 @@
       `<path class="steam" d="M52 106 q-5 -6 0 -12" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="steam" d="M62 106 q-5 -6 0 -12" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
     if (acc === 'crown') extra = `<path d="M40 24 L46 8 L53 20 L60 4 L67 20 L74 8 L80 24 Z" fill="#ffd58a" stroke="#e0a53a" stroke-width="2" stroke-linejoin="round"/>`;
     if (acc === 'pom') extra = `<circle cx="11" cy="72" r="10" fill="${bow}"/><circle cx="109" cy="72" r="10" fill="${bow}"/><circle cx="8" cy="69" r="3" fill="#fff" opacity=".5"/><circle cx="106" cy="69" r="3" fill="#fff" opacity=".5"/>`;
-    const nose = bunny ? '#ff8fb4' : '#3b2118';
+
+    // body
+    const bellyRx = kind === 'penguin' ? 24 : 19, bellyRy = kind === 'penguin' ? 26 : 20;
+    let body = `<ellipse cx="60" cy="108" rx="32" ry="32" fill="${f}"/><ellipse cx="60" cy="${kind === 'penguin' ? 114 : 112}" rx="${bellyRx}" ry="${bellyRy}" fill="${b}"/>`;
+    if (kind === 'owl') body += `<path d="M48 102 q4 5 8 0 M64 102 q4 5 8 0 M56 114 q4 5 8 0 M44 116 q4 5 8 0 M68 116 q4 5 8 0" stroke="${d}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>`;
+    const feet = `<ellipse cx="42" cy="140" rx="${kind === 'penguin' ? 15 : 14}" ry="${kind === 'penguin' ? 7 : 9}" fill="${foot}"/><ellipse cx="78" cy="140" rx="${kind === 'penguin' ? 15 : 14}" ry="${kind === 'penguin' ? 7 : 9}" fill="${foot}"/>` +
+      ((kind === 'penguin' || kind === 'owl') ? '' : `<ellipse cx="42" cy="142" rx="6" ry="4" fill="${ie}"/><ellipse cx="78" cy="142" rx="6" ry="4" fill="${ie}"/>`);
+
+    // head + face
+    const head = `<circle cx="60" cy="58" r="40" fill="${f}"/>`;
+    let face = '';
+    const eyes = `<g class="eyes"><circle cx="45" cy="54" r="4.6" fill="#2a1510"/><circle cx="75" cy="54" r="4.6" fill="#2a1510"/><circle cx="46.6" cy="52.4" r="1.5" fill="#fff"/><circle cx="76.6" cy="52.4" r="1.5" fill="#fff"/></g>`;
+    const cheeks = `<ellipse cx="35" cy="68" rx="7" ry="4.5" fill="#ff8fb4" opacity=".55"/><ellipse cx="85" cy="68" rx="7" ry="4.5" fill="#ff8fb4" opacity=".55"/>`;
+    const mouth = `<path d="M60 70 V74 M53 76 Q60 83 67 76" stroke="#3b2118" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    if (kind === 'puppy') face += `<ellipse cx="22" cy="58" rx="13" ry="27" transform="rotate(10 22 58)" fill="${d}"/><ellipse cx="98" cy="58" rx="13" ry="27" transform="rotate(-10 98 58)" fill="${d}"/>`;
+    if (kind === 'fox') face += `<path d="M21 66 Q38 92 60 86 Q82 92 99 66 Q80 60 60 68 Q40 60 21 66Z" fill="${b}"/>`;
+    if (kind === 'panda') face += `<ellipse cx="45" cy="56" rx="10" ry="12" transform="rotate(-20 45 56)" fill="${d}"/><ellipse cx="75" cy="56" rx="10" ry="12" transform="rotate(20 75 56)" fill="${d}"/><circle cx="45" cy="55" r="6.4" fill="#fff"/><circle cx="75" cy="55" r="6.4" fill="#fff"/>`;
+    if (kind === 'penguin') {
+      face += `<ellipse cx="60" cy="68" rx="29" ry="22" fill="${b}"/>` + cheeks + eyes + `<path d="M52 64 L68 64 L60 77 Z" fill="#ffb347" stroke="#ffb347" stroke-width="2" stroke-linejoin="round"/>`;
+    } else if (kind === 'owl') {
+      face += `<circle cx="43" cy="56" r="15" fill="#fff6e6" stroke="${d}" stroke-width="2"/><circle cx="77" cy="56" r="15" fill="#fff6e6" stroke="${d}" stroke-width="2"/>` +
+        `<g class="eyes"><circle cx="45" cy="57" r="7" fill="#2a1510"/><circle cx="75" cy="57" r="7" fill="#2a1510"/><circle cx="47.4" cy="54.6" r="2.2" fill="#fff"/><circle cx="77.4" cy="54.6" r="2.2" fill="#fff"/></g>` +
+        `<path d="M54 66 L66 66 L60 78 Z" fill="#ffb347" stroke="#ffb347" stroke-width="2" stroke-linejoin="round"/>`;
+    } else {
+      const nose = (kind === 'bear') ? '#3b2118' : (kind === 'bunny' || kind === 'cat') ? '#ff8fb4' : '#2a1510';
+      const nrx = kind === 'puppy' ? 7.5 : 5.5, nry = kind === 'puppy' ? 5 : 4;
+      face += `<ellipse cx="60" cy="72" rx="16" ry="12" fill="${b}"/>` + cheeks +
+        `<ellipse cx="60" cy="66" rx="${nrx}" ry="${nry}" fill="${nose}"/>` + mouth + eyes;
+      if (kind === 'puppy') face += `<path d="M56 79 Q60 94 64 79 Z" fill="#ff7a9a"/>`;
+      if (kind === 'cat') face += `<path d="M31 68 L9 63 M31 73 L9 74 M89 68 L111 63 M89 73 L111 74" stroke="#3b2118" stroke-width="1.6" stroke-linecap="round" opacity=".5"/><path d="M60 24 V34 M51 26 L53 34 M69 26 L67 34" stroke="${d}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`;
+    }
     return `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(0,10)">` +
-      ears +
-      `<ellipse cx="42" cy="140" rx="14" ry="9" fill="${f}"/><ellipse cx="78" cy="140" rx="14" ry="9" fill="${f}"/>` +
-      `<ellipse cx="42" cy="142" rx="6" ry="4" fill="${ie}"/><ellipse cx="78" cy="142" rx="6" ry="4" fill="${ie}"/>` +
-      `<ellipse cx="60" cy="108" rx="32" ry="32" fill="${f}"/><ellipse cx="60" cy="112" rx="19" ry="20" fill="${b}"/>` +
-      armL + armR +
-      `<circle cx="60" cy="58" r="40" fill="${f}"/>` +
-      `<ellipse cx="60" cy="72" rx="16" ry="12" fill="${b}"/>` +
-      `<ellipse cx="35" cy="68" rx="7" ry="4.5" fill="#ff8fb4" opacity=".55"/><ellipse cx="85" cy="68" rx="7" ry="4.5" fill="#ff8fb4" opacity=".55"/>` +
-      `<ellipse cx="60" cy="66" rx="5.5" ry="4" fill="${nose}"/><path d="M60 70 V74 M53 76 Q60 83 67 76" stroke="#3b2118" stroke-width="2" fill="none" stroke-linecap="round"/>` +
-      `<g class="eyes"><circle cx="45" cy="54" r="4.6" fill="#2a1510"/><circle cx="75" cy="54" r="4.6" fill="#2a1510"/><circle cx="46.6" cy="52.4" r="1.5" fill="#fff"/><circle cx="76.6" cy="52.4" r="1.5" fill="#fff"/></g>` +
-      extra + `</g></svg>`;
+      tail + ears + feet + body + armL + armR + head + face + extra + `</g></svg>`;
   }
   $$('[data-doll]').forEach(el => {
     el.classList.add('doll'); el.setAttribute('aria-hidden', 'true');
@@ -527,10 +577,47 @@
     if (e.animationName === 'swing') e.target.classList.remove('swing');
   });
   // tap a doll: it jumps and sends hearts. Tap empty space: one sparkle.
+  const SAYS = {
+    bear: ['*big hug* 🤗', 'hug time!', 'grrr… cuddles'], bunny: ['boing boing!', '*hop hop* 🥕', 'nose wiggle!'],
+    cat: ['meow~', 'purrr 😸', 'mew mew!', 'nya~ 🐾'], puppy: ['woof woof!', 'arf! arf!', '*tail wags* 🐶', 'boop!'],
+    panda: ['*munch bamboo* 🎋', 'nom nom nom', 'sleepy hug…'], penguin: ['noot noot! 🐧', '*waddle waddle*', 'brrr… hug?'],
+    fox: ['yip yip! 🦊', 'wa-pa-pa-pow!', '*happy fox noises*'], owl: ['hoo hoo! 🦉', 'hoot hoot~', 'who loves Tannu? 🌙'],
+  };
+  const PETS = { cat: 'purrrrr… 😻', puppy: 'happy wiggles! 🐶', panda: '*sleepy panda smile*', penguin: '*flaps happily*', fox: 'yip! more pats!', owl: 'hoo… that’s nice', bunny: '*binky!*', bear: '*melts into a hug*' };
+  const rndOf = a => a[(Math.random() * a.length) | 0];
+  let pats = 0; const patEl = $('#pal-count');
+  const addPat = () => { pats++; if (patEl) patEl.textContent = `Pats given: ${pats} 💗`; };
+  function sayBubble(el, text) {
+    if (document.querySelectorAll('.doll-say').length > 5) return;
+    const r = el.getBoundingClientRect();
+    const t = document.createElement('span');
+    t.className = 'doll-say'; t.textContent = text;
+    t.style.left = Math.min(Math.max(r.left + r.width / 2, 70), innerWidth - 70) + 'px'; t.style.top = Math.max(r.top + 6, 64) + 'px';
+    document.body.appendChild(t);
+    if (reduceMotion) { setTimeout(() => t.remove(), 1300); return; }
+    t.animate([
+      { opacity: 0, transform: 'translate(-50%,0) scale(.6)' },
+      { opacity: 1, transform: 'translate(-50%,-26px) scale(1)', offset: .25 },
+      { opacity: 1, transform: 'translate(-50%,-34px) scale(1)', offset: .75 },
+      { opacity: 0, transform: 'translate(-50%,-48px) scale(.95)' },
+    ], { duration: 1500, easing: 'ease-out' }).onfinish = () => t.remove();
+  }
   document.addEventListener('click', e => {
     const d = e.target.closest('.doll');
-    if (d) { jump(d); burst(d, 4); buzz(); }
+    if (d) { jump(d); burst(d, 4); buzz(); sayBubble(d, rndOf(SAYS[d.dataset.doll] || SAYS.bear)); addPat(); }
   });
+  // press and hold = head pats: hearts keep coming until you let go
+  let petT = null, petD = null;
+  const petStop = () => { clearTimeout(petT); clearInterval(petT); if (petD) petD.classList.remove('petted'); petD = null; petT = null; };
+  document.addEventListener('pointerdown', e => {
+    const d = e.target.closest('.doll'); if (!d) return;
+    petStop();
+    petT = setTimeout(() => {
+      petD = d; d.classList.add('petted'); sayBubble(d, PETS[d.dataset.doll] || PETS.bear); burst(d, 3); buzz(15);
+      petT = setInterval(() => { burst(d, 2); addPat(); buzz(8); }, 380);
+    }, 450);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave', 'contextmenu'].forEach(ev => document.addEventListener(ev, petStop));
   document.addEventListener('pointerdown', e => {
     if (!e.target.closest('button, a, .doll, [role="button"], .pola, .menu')) burstAt(e.clientX, e.clientY, 1);
   });
@@ -542,6 +629,7 @@
   jar.addEventListener('click', () => jumpAll('.jar-row .doll'));
   secretBtn.addEventListener('click', () => jumpAll('#page-secret .doll'));
   $('#confetti-btn').addEventListener('click', () => jumpAll('.dance-row .doll'));
+  $('#pal-all').addEventListener('click', e => { $$('#page-pals .doll').forEach((el, i) => setTimeout(() => { jump(el); burst(el, 3); }, i * 90)); burst(e.currentTarget, 8); buzz(25); pats += 8; patEl.textContent = `Pats given: ${pats} 💗`; });
   $('#yes-btn').addEventListener('click', () => jumpAll('#hug .doll'));
   climbBtn.addEventListener('click', () => {
     const cheer = $('#cheer-bear'); jump(cheer);
