@@ -3,38 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1d1014" />
+  <meta name="theme-color" content="#fff0f4" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="description" content="A little digital world made for Tannu." />
+  <link rel="preload" as="image" href="tannu.webp" type="image/webp" />
   <title>☕ Tannu's Happy Place 💗</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" href="tannu.jpg" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <div id="petals" aria-hidden="true"></div>
+  <div id="bg" aria-hidden="true"></div>
   <div id="fx" aria-hidden="true"></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
-
-  <header class="topbar">
-    <button class="logo" data-go="welcome">☕ Tannu's Happy Place</button>
-    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
-    <nav class="menu" id="menu" aria-label="Pages"></nav>
-  </header>
-
+  <header class="site-head"><button class="logo" data-go="welcome">☕ Tannu's Happy Place</button><nav class="nav" id="nav" aria-label="Main pages"></nav></header>
   <main>
-
-    <!-- 1. WELCOME -->
-    <section class="page" id="page-welcome" data-title="Home">
+<section class="page" id="pg-home"><section class="panel" id="page-welcome" data-title="Home">
       <div class="hero">
         <div class="arch-wrap" id="hero-photo" role="button" tabindex="0" aria-label="Tap to see more photos of Tannu">
           <div class="arch">
-            <img class="ph is-on" src="tannu.jpg" alt="Tannu" width="640" height="1138" fetchpriority="high" decoding="async" style="object-position:50% 20%" />
-            <img class="ph" data-src="tannu2.jpg" alt="Tannu" width="640" height="1138" decoding="async" style="object-position:62% 16%" />
-            <img class="ph" data-src="tannu3.jpg" alt="Tannu" width="640" height="1138" decoding="async" style="object-position:30% 38%" />
+            <img class="ph is-on" src="tannu.webp" alt="Tannu" width="640" height="1138" fetchpriority="high" decoding="async" style="object-position:50% 20%" />
+            <img class="ph" data-src="tannu2.webp" alt="Tannu" width="640" height="1138" decoding="async" style="object-position:62% 16%" />
+            <img class="ph" data-src="tannu3.webp" alt="Tannu" width="640" height="1138" decoding="async" style="object-position:30% 38%" />
           </div>
           <span class="spark s1" aria-hidden="true">✨</span><span class="spark s2" aria-hidden="true">✨</span><span class="spark s3" aria-hidden="true">💫</span>
           <span class="arch-badge" aria-hidden="true">☕</span>
@@ -57,16 +49,33 @@
         </div>
       </div>
     </section>
-
-    <!-- 2. SMILE -->
-    <section class="page" id="page-smile" data-title="Smile">
+<div class="wrap quick-wrap"><h2 class="title sm">Where to, Tannu?</h2><div class="quick">
+<button class="qcard q1" data-go="feel"><i>🌷</i><b>Feel Better</b><small>Moods, hugs &amp; a smile on demand</small></button>
+<button class="qcard q2" data-go="notes"><i>💌</i><b>Little Love Notes</b><small>Letters, compliments &amp; words from Varun</small></button>
+<button class="qcard q3" data-go="fun"><i>✨</i><b>Fun &amp; Flirty</b><small>Jokes, pickup lines &amp; silly games</small></button>
+<button class="qcard q4" data-go="universe"><i>📸</i><b>Our Little Universe</b><small>Polaroids, moonlight &amp; your certificate</small></button>
+<button class="qcard q5" data-go="surprises"><i>🎁</i><b>Little Surprises</b><small>Happy jar, coupons &amp; midnight calm</small></button>
+</div></div></section><section class="page" id="pg-feel"><div class="wrap tabs-wrap"><div class="tabs" role="tablist"></div></div><section class="panel" id="page-needs" data-title="Whenever you need me">
+      <div class="wrap">
+        <h2 class="title">What does your heart need today? 💗</h2>
+        <p class="subtitle">Pick whatever you're feeling. No explanations needed.</p>
+        <div class="mood-grid" id="mood-grid"></div>
+        <div class="card center" id="mood-card" hidden>
+          <div class="msg msg-big" id="mood-msg" aria-live="polite"></div>
+          <div class="btn-row"><button class="btn btn-primary" id="mood-again">Another one 💫</button><button class="btn btn-ghost" id="mood-save" aria-pressed="false">♡ Save</button></div>
+        </div>
+        <details class="card" id="favs"><summary>Saved messages (<span id="fav-n">0</span>)</summary><ul id="fav-list"></ul></details>
+        <a class="btn btn-ghost wa" id="wa" target="_blank" rel="noopener">I want to talk to Varun 💗</a>
+        <p class="fine" id="wa-note" hidden>Add a WhatsApp number in content.js to enable this button.</p>
+      </div>
+    </section><section class="panel" id="page-smile" data-title="Smile">
       <div class="wrap">
         <h2 class="title">Emergency Smile Station 🚨</h2>
         <p class="subtitle">One tap and your smile is guaranteed. Money back if not (there is no money).</p>
         <div class="card center">
           <div class="trio">
             <i class="doll bob waving" data-doll="bear" data-fur="pink" data-acc="bow" style="--w:70px"></i>
-            <img class="avatar" src="face2.jpg" alt="Tannu" width="110" height="110" loading="lazy" decoding="async" />
+            <img class="avatar" src="face2.webp" alt="Tannu" width="110" height="110" loading="lazy" decoding="async" />
             <i class="doll bob" data-doll="bunny" data-fur="cream" data-acc="bow" style="--w:70px"></i>
           </div>
           <button class="btn btn-big" id="smile-btn"><span>💗</span> I NEED A SMILE <span>💗</span></button>
@@ -78,99 +87,14 @@
         </div>
         <div class="msg card" id="surprise-msg" aria-live="polite" hidden></div>
       </div>
-    </section>
-
-    <!-- 3. COMPLIMENTS -->
-    <section class="page" id="page-compliments" data-title="Compliments">
+    </section><section class="panel" id="page-hug" data-title="Hug machine">
       <div class="wrap">
-        <h2 class="title">Compliment Generator ✨</h2>
-        <p class="subtitle">Because you should hear nice things every day. Especially from me.</p>
-        <div class="peek-wrap">
-          <i class="doll peek waving" data-doll="bear" data-fur="choco" data-acc="none" style="--w:74px"></i>
-          <div class="card center">
-            <img class="avatar" src="face3.jpg" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
-            <div class="msg msg-big" id="compliment-msg" aria-live="polite">Tap the button and receive your compliment 🌸</div>
-            <button class="btn btn-primary" id="compliment-btn">Generate compliment 💫</button>
-          </div>
-        </div>
+        <h2 class="title">Emergency Hug Delivery! 🧸</h2>
+        <div class="card center"><i class="doll bob" id="hug-bear" data-doll="bear" data-fur="brown" data-acc="heart" style="--w:110px"></i>
+          <div class="msg msg-big" id="hug-msg" aria-live="polite">Press the button for one hug.</div>
+          <button class="btn btn-big" id="hug-btn">🤗 Send me a hug</button></div>
       </div>
-    </section>
-
-    <!-- 4. LAUGH LAB -->
-    <section class="page" id="page-laugh" data-title="Laugh Lab">
-      <div class="wrap">
-        <h2 class="title">Tannu's Laugh Lab 😂</h2>
-        <p class="subtitle">Prescribing giggles since forever</p>
-        <div class="card center lab-card">
-          <i class="doll bob" data-doll="bear" data-fur="brown" data-acc="mug" style="--w:92px"></i>
-          <div class="msg msg-big" id="joke-msg" aria-live="polite">Pick a prescription below 👇</div>
-        </div>
-        <div class="lab-btns">
-          <button class="btn btn-ghost" data-joke="joke">🤣 Emergency joke</button>
-          <button class="btn btn-ghost" data-joke="choc">☕ Emergency hot chocolate</button>
-          <button class="btn btn-ghost" data-joke="anime">🎌 Emergency anime</button>
-          <button class="btn btn-ghost" data-joke="flirt">😏 Emergency flirt</button>
-          <button class="btn btn-ghost" data-joke="chaos">🎭 Emergency chaos</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CERTIFICATE -->
-    <section class="page" id="page-certificate" data-title="Certificate">
-      <div class="wrap">
-        <h2 class="title">Official Certificate 👑</h2>
-        <div class="cert">
-          <div class="cert-crown" aria-hidden="true">👑</div>
-          <p class="cert-top">✦ Official Certificate ✦</p>
-          <p class="cert-small">This certifies that</p>
-          <p class="cert-name">TANNU</p>
-          <p class="cert-desc">is officially the Queen of Hot Chocolate, Main Character of every anime she watches, and the reason Varun checks his phone twice as much.</p>
-          <p class="cert-line">— ✦ — ✦ — ✦ —</p>
-          <div class="cert-row"><span>Valid until</span><b>Forever &amp; always 🌸</b></div>
-          <div class="cert-row"><span>Renewal fee</span><b>1 smile + 1 hot chocolate (Varun pays) ☕</b></div>
-          <p class="cert-sign">Certified by love &amp; the universe 💗</p>
-        </div>
-        <div class="dance-row">
-          <i class="doll dance" data-doll="bear" data-fur="brown" data-acc="crown" style="--w:74px"></i>
-          <i class="doll dance d2" data-doll="bunny" data-fur="lilac" data-acc="bow" style="--w:74px"></i>
-          <i class="doll dance" data-doll="bear" data-fur="pink" data-acc="pom" style="--w:74px"></i>
-        </div>
-        <div class="btn-row"><button class="btn btn-primary" id="confetti-btn">🎉 Celebrate!</button></div>
-      </div>
-    </section>
-
-    <!-- 6. POLAROIDS -->
-    <section class="page" id="page-gallery" data-title="Polaroids">
-      <div class="wrap">
-        <h2 class="title">Tannu's Polaroid Wall 📸</h2>
-        <p class="subtitle">Evidence that she's ridiculously photogenic. Tap a polaroid to make it swing.</p>
-        <div class="wall">
-          <div class="string" aria-hidden="true"></div>
-          <figure class="pola" style="--r:-3deg">
-            <i class="pin" aria-hidden="true"></i>
-            <img data-src="tannu3.jpg" alt="Tannu hiding behind a book" width="640" height="800" loading="lazy" decoding="async" style="object-position:30% 40%" />
-            <figcaption>Exhibit A: hiding behind a book and still the most distracting thing in the room. 📚</figcaption>
-          </figure>
-          <figure class="pola" style="--r:2.5deg">
-            <i class="pin" aria-hidden="true"></i>
-            <img data-src="tannu.jpg" alt="Tannu" width="640" height="800" loading="lazy" decoding="async" style="object-position:50% 20%" />
-            <figcaption>Exhibit B: the look that turns a normal day into a special episode. 🎌</figcaption>
-          </figure>
-          <figure class="pola" style="--r:-2deg">
-            <i class="pin" aria-hidden="true"></i>
-            <img data-src="tannu2.jpg" alt="Tannu at night" width="640" height="800" loading="lazy" decoding="async" style="object-position:62% 16%" />
-            <figcaption>Exhibit C: even the street lights are jealous. Honestly, so is the moon. 🌙</figcaption>
-          </figure>
-        </div>
-        <div class="dance-row">
-          <i class="doll bob waving" data-doll="bunny" data-fur="cream" data-acc="heart" style="--w:76px"></i>
-          <i class="doll bob" data-doll="bear" data-fur="brown" data-acc="bow" style="--w:76px"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. CONFIDENCE -->
-    <section class="page" id="page-confidence" data-title="Confidence">
+    </section><section class="panel" id="page-confidence" data-title="Confidence">
       <div class="wrap">
         <h2 class="title">For the days you doubt yourself ✨</h2>
         <p class="subtitle">Read these slowly. Breathe. Every word is meant.</p>
@@ -187,21 +111,37 @@
           <p class="card conf">Today is hard? Okay. You've handled hard before. And you're cuter than the problem.</p>
         </div>
         <div class="hug-row">
-          <img class="avatar" src="face1.jpg" alt="Tannu" width="100" height="100" loading="lazy" decoding="async" />
+          <img class="avatar" src="face1.webp" alt="Tannu" width="100" height="100" loading="lazy" decoding="async" />
           <i class="doll bob" data-doll="bear" data-fur="choco" data-acc="heart" style="--w:84px"></i>
           <span class="bubble">Free bear hug, delivered. 🤗<br /><small>(tap me)</small></span>
         </div>
       </div>
-    </section>
-
-    <!-- 8. FROM VARUN -->
-    <section class="page" id="page-note" data-title="From Varun">
+    </section></section>
+<section class="page" id="pg-notes"><div class="wrap tabs-wrap"><div class="tabs" role="tablist"></div></div><section class="panel" id="page-compliments" data-title="Compliments">
+      <div class="wrap">
+        <h2 class="title">Compliment Generator ✨</h2>
+        <p class="subtitle">Because you should hear nice things every day. Especially from me.</p>
+        <div class="peek-wrap">
+          <i class="doll peek waving" data-doll="bear" data-fur="choco" data-acc="none" style="--w:74px"></i>
+          <div class="card center">
+            <img class="avatar" src="face3.webp" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
+            <div class="msg msg-big" id="compliment-msg" aria-live="polite">Tap the button and receive your compliment 🌸</div>
+            <button class="btn btn-primary" id="compliment-btn">Generate compliment 💫</button>
+          </div>
+        </div>
+      </div>
+    </section><section class="panel" id="page-letters" data-title="Open when">
+      <div class="wrap">
+        <h2 class="title">Little letters for little moments 💌</h2>
+        <div id="letters"></div>
+      </div>
+    </section><section class="panel" id="page-note" data-title="From Varun">
       <div class="wrap">
         <h2 class="title">A note from Varun 🌸</h2>
         <div class="peek-wrap">
           <i class="doll peek" data-doll="bunny" data-fur="cream" data-acc="none" style="--w:72px"></i>
           <div class="card note">
-            <img class="avatar" src="face2.jpg" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
+            <img class="avatar" src="face2.webp" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
             <p>Okay, so I made this whole website. Yes, for you. No, I'm not going to pretend it was casual.</p>
             <p>Talking to you has quietly become one of my favourite parts of the day.</p>
             <p>You make boring days feel lighter and ordinary days feel a bit more fun.</p>
@@ -212,28 +152,61 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 9. BEAUTY -->
-    <section class="page page-night" id="page-beauty" data-title="Moonlight">
-      <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section><section class="panel" id="page-notice"><div class="wrap">
+<h2 class="title">Things I Notice About You 👀</h2><p class="subtitle">Tap a card to read it.</p><div class="notice-grid" id="notice"></div></div></section><section class="panel" id="page-final" data-title="Dear Tannu">
       <div class="wrap">
-        <div class="moon-art">
-          <div class="moon" aria-hidden="true"></div>
-          <div class="arch arch-sm"><img src="tannu2.jpg" alt="Tannu" width="640" height="1138" loading="lazy" decoding="async" style="object-position:62% 16%" /></div>
-          <i class="doll star-bear bob" data-doll="bear" data-fur="cream" data-acc="bow" style="--w:70px"></i>
-        </div>
-        <div class="card center night-card">
-          <h2 class="title">Why are you this pretty, Tannu? 😍</h2>
-          <p class="night-text">The moon is jealous that you're out here glowing without even trying.</p>
-          <p class="night-text">It followed the earth its whole life,<br />and then you showed up and stole the show. 🌙</p>
-          <p class="night-text">Even the stars are whispering about you. I'm just the one brave enough to say it.</p>
+        <div class="card final">
+          <img class="avatar" src="face3.webp" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
+          <h2 class="title">Dear Tannu 💗</h2>
+          <p>Whenever you feel sad,</p>
+          <p>stressed,</p>
+          <p>tired,</p>
+          <p>or just need a smile…</p>
+          <p class="final-big">Come back here.</p>
+          <p>You are <b>important</b>.</p>
+          <p>You are <b>wonderful</b>.</p>
+          <p>You are <b>the best part of someone's day</b>. (Hi, it's me.)</p>
+          <p>You light up every room, every chat, every ordinary Tuesday.</p>
+          <p class="final-queen">And you'll always be Queen Tannu 👑</p>
+          <div class="hug" id="hug">
+            <i class="doll hug-l" data-doll="bear" data-fur="brown" data-acc="none" style="--w:84px"></i>
+            <span class="big-heart" aria-hidden="true">💗</span>
+            <i class="doll hug-r" data-doll="bunny" data-fur="cream" data-acc="bow" style="--w:84px"></i>
+          </div>
+          <p class="ps">P.S. The next hot chocolate is on me. You pick the place. ☕</p>
+          <button class="btn btn-primary" id="yes-btn">I'm in for hot chocolate ☕</button>
+          <p class="msg" id="yes-msg" aria-live="polite"></p>
+          <p class="sig">— Varun 💗</p>
         </div>
       </div>
-    </section>
-
-    <!-- 10. PRIORITIES -->
-    <section class="page" id="page-priorities" data-title="Priorities">
+    </section></section>
+<section class="page" id="pg-fun"><div class="wrap tabs-wrap"><div class="tabs" role="tablist"></div></div><section class="panel" id="page-laugh" data-title="Laugh Lab">
+      <div class="wrap">
+        <h2 class="title">Tannu's Laugh Lab 😂</h2>
+        <p class="subtitle">Prescribing giggles since forever</p>
+        <div class="card center lab-card">
+          <i class="doll bob" data-doll="bear" data-fur="brown" data-acc="mug" style="--w:92px"></i>
+          <div class="msg msg-big" id="joke-msg" aria-live="polite">Pick a prescription below 👇</div>
+        </div>
+        <div class="lab-btns">
+          <button class="btn btn-ghost" data-joke="joke">🤣 Emergency joke</button>
+          <button class="btn btn-ghost" data-joke="choc">☕ Emergency hot chocolate</button>
+          <button class="btn btn-ghost" data-joke="anime">🎌 Emergency anime</button>
+          <button class="btn btn-ghost" data-joke="flirt">😏 Emergency flirt</button>
+          <button class="btn btn-ghost" data-joke="chaos">🎭 Emergency chaos</button>
+        </div>
+      </div>
+    </section><section class="panel" id="page-flirty"><div class="wrap">
+<h2 class="title">Flirty Corner 😏</h2><p class="subtitle">Cute lines, zero pressure. Tap for one.</p>
+<div class="card center"><div class="msg msg-big" id="pick-msg" aria-live="polite">Ready when you are 😌</div>
+<div class="btn-row"><button class="btn btn-primary" id="pick-btn">Pickup line 💘</button><button class="btn btn-ghost" id="comeback-btn">Flirt back 😏</button><button class="btn btn-ghost" id="copy-btn" hidden>Copy 📋</button></div></div></div></section><section class="panel" id="page-wyr"><div class="wrap">
+<h2 class="title">Would You Rather 🤔</h2><p class="subtitle">No wrong answers. Varun is taking notes.</p>
+<div class="card center"><div class="wyr-q" id="wyr-q" aria-live="polite"></div>
+<div class="wyr-opts"><button class="btn btn-ghost" id="wyr-a"></button><button class="btn btn-ghost" id="wyr-b"></button></div>
+<div class="msg" id="wyr-msg" aria-live="polite"></div><button class="btn btn-primary" id="wyr-next">Next one 💫</button></div></div></section><section class="panel" id="page-dates"><div class="wrap">
+<h2 class="title">Imaginary Dates 🌙</h2><p class="subtitle">Pretend-only. Pure daydreaming, no promises.</p>
+<div class="card center"><div class="msg msg-big" id="date-msg" aria-live="polite">Tap to imagine one ☕</div>
+<button class="btn btn-primary" id="date-btn">Imagine a date 💭</button></div></div></section><section class="panel" id="page-priorities" data-title="Priorities">
       <div class="wrap">
         <h2 class="title">Tannu's Priority List 🏆</h2>
         <p class="subtitle">An official, scientifically verified ranking of Tannu's most important things</p>
@@ -270,10 +243,7 @@
 
         <p class="fine card">⚖️ <b>Official disclaimer:</b> This ranking is legally binding. Hot chocolate keeps its crown. Anime is eternal. Khushi is irreplaceable. Varun accepts #4 with dignity and a very detailed plan.<br /><br />📋 <b>Varun's strategy:</b> show up with hot chocolate, watch whatever anime she picks, and be nice to Khushi. Zero shortcuts.</p>
       </div>
-    </section>
-
-    <!-- 11. SECRET -->
-    <section class="page" id="page-secret" data-title="Secret">
+    </section><section class="panel" id="page-secret" data-title="Secret">
       <div class="wrap">
         <h2 class="title">You found it 🫢</h2>
         <div class="peek-wrap">
@@ -284,10 +254,72 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 12. JAR -->
-    <section class="page" id="page-jar" data-title="Happy Jar">
+    </section></section>
+<section class="page" id="pg-universe"><div class="wrap tabs-wrap"><div class="tabs" role="tablist"></div></div><section class="panel" id="page-gallery" data-title="Polaroids">
+      <div class="wrap">
+        <h2 class="title">Tannu's Polaroid Wall 📸</h2>
+        <p class="subtitle">Evidence that she's ridiculously photogenic. Tap a polaroid to make it swing.</p>
+        <div class="wall">
+          <div class="string" aria-hidden="true"></div>
+          <figure class="pola" style="--r:-3deg">
+            <i class="pin" aria-hidden="true"></i>
+            <img data-src="tannu3.webp" alt="Tannu hiding behind a book" width="640" height="800" loading="lazy" decoding="async" style="object-position:30% 40%" />
+            <figcaption>Exhibit A: hiding behind a book and still the most distracting thing in the room. 📚</figcaption>
+          </figure>
+          <figure class="pola" style="--r:2.5deg">
+            <i class="pin" aria-hidden="true"></i>
+            <img data-src="tannu.webp" alt="Tannu" width="640" height="800" loading="lazy" decoding="async" style="object-position:50% 20%" />
+            <figcaption>Exhibit B: the look that turns a normal day into a special episode. 🎌</figcaption>
+          </figure>
+          <figure class="pola" style="--r:-2deg">
+            <i class="pin" aria-hidden="true"></i>
+            <img data-src="tannu2.webp" alt="Tannu at night" width="640" height="800" loading="lazy" decoding="async" style="object-position:62% 16%" />
+            <figcaption>Exhibit C: even the street lights are jealous. Honestly, so is the moon. 🌙</figcaption>
+          </figure>
+        </div>
+        <div class="dance-row">
+          <i class="doll bob waving" data-doll="bunny" data-fur="cream" data-acc="heart" style="--w:76px"></i>
+          <i class="doll bob" data-doll="bear" data-fur="brown" data-acc="bow" style="--w:76px"></i>
+        </div>
+      </div>
+    </section><section class="panel page-night" id="page-beauty" data-title="Moonlight">
+      <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="moon-art">
+          <div class="moon" aria-hidden="true"></div>
+          <div class="arch arch-sm"><img src="tannu2.webp" alt="Tannu" width="640" height="1138" loading="lazy" decoding="async" style="object-position:62% 16%" /></div>
+          <i class="doll star-bear bob" data-doll="bear" data-fur="cream" data-acc="bow" style="--w:70px"></i>
+        </div>
+        <div class="card center night-card">
+          <h2 class="title">Why are you this pretty, Tannu? 😍</h2>
+          <p class="night-text">The moon is jealous that you're out here glowing without even trying.</p>
+          <p class="night-text">It followed the earth its whole life,<br />and then you showed up and stole the show. 🌙</p>
+          <p class="night-text">Even the stars are whispering about you. I'm just the one brave enough to say it.</p>
+        </div>
+      </div>
+    </section><section class="panel" id="page-certificate" data-title="Certificate">
+      <div class="wrap">
+        <h2 class="title">Official Certificate 👑</h2>
+        <div class="cert">
+          <div class="cert-crown" aria-hidden="true">👑</div>
+          <p class="cert-top">✦ Official Certificate ✦</p>
+          <p class="cert-small">This certifies that</p>
+          <p class="cert-name">TANNU</p>
+          <p class="cert-desc">is officially the Queen of Hot Chocolate, Main Character of every anime she watches, and the reason Varun checks his phone twice as much.</p>
+          <p class="cert-line">— ✦ — ✦ — ✦ —</p>
+          <div class="cert-row"><span>Valid until</span><b>Forever &amp; always 🌸</b></div>
+          <div class="cert-row"><span>Renewal fee</span><b>1 smile + 1 hot chocolate (Varun pays) ☕</b></div>
+          <p class="cert-sign">Certified by love &amp; the universe 💗</p>
+        </div>
+        <div class="dance-row">
+          <i class="doll dance" data-doll="bear" data-fur="brown" data-acc="crown" style="--w:74px"></i>
+          <i class="doll dance d2" data-doll="bunny" data-fur="lilac" data-acc="bow" style="--w:74px"></i>
+          <i class="doll dance" data-doll="bear" data-fur="pink" data-acc="pom" style="--w:74px"></i>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" id="confetti-btn">🎉 Celebrate!</button></div>
+      </div>
+    </section></section>
+<section class="page" id="pg-surprises"><div class="wrap tabs-wrap"><div class="tabs" role="tablist"></div></div><section class="panel" id="page-jar" data-title="Happy Jar">
       <div class="wrap">
         <h2 class="title">The Happy Jar 🍯</h2>
         <p class="subtitle">Open it whenever you need a little something</p>
@@ -300,84 +332,19 @@
           <div class="msg msg-big" id="jar-msg" aria-live="polite">Tap the jar 👆</div>
         </div>
       </div>
-    </section>
-
-    <!-- 13. FINAL -->
-    <section class="page" id="page-final" data-title="Dear Tannu">
-      <div class="wrap">
-        <div class="card final">
-          <img class="avatar" src="face3.jpg" alt="Tannu" width="130" height="130" loading="lazy" decoding="async" />
-          <h2 class="title">Dear Tannu 💗</h2>
-          <p>Whenever you feel sad,</p>
-          <p>stressed,</p>
-          <p>tired,</p>
-          <p>or just need a smile…</p>
-          <p class="final-big">Come back here.</p>
-          <p>You are <b>important</b>.</p>
-          <p>You are <b>wonderful</b>.</p>
-          <p>You are <b>the best part of someone's day</b>. (Hi, it's me.)</p>
-          <p>You light up every room, every chat, every ordinary Tuesday.</p>
-          <p class="final-queen">And you'll always be Queen Tannu 👑</p>
-          <div class="hug" id="hug">
-            <i class="doll hug-l" data-doll="bear" data-fur="brown" data-acc="none" style="--w:84px"></i>
-            <span class="big-heart" aria-hidden="true">💗</span>
-            <i class="doll hug-r" data-doll="bunny" data-fur="cream" data-acc="bow" style="--w:84px"></i>
-          </div>
-          <p class="ps">P.S. The next hot chocolate is on me. You pick the place. ☕</p>
-          <button class="btn btn-primary" id="yes-btn">I'm in for hot chocolate ☕</button>
-          <p class="msg" id="yes-msg" aria-live="polite"></p>
-          <p class="sig">— Varun 💗</p>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="page" id="page-needs" data-title="Whenever you need me">
-      <div class="wrap">
-        <h2 class="title">What does your heart need today? 💗</h2>
-        <p class="subtitle">Pick whatever you're feeling. No explanations needed.</p>
-        <div class="mood-grid" id="mood-grid"></div>
-        <div class="card center" id="mood-card" hidden>
-          <div class="msg msg-big" id="mood-msg" aria-live="polite"></div>
-          <div class="btn-row"><button class="btn btn-primary" id="mood-again">Another one 💫</button><button class="btn btn-ghost" id="mood-save" aria-pressed="false">♡ Save</button></div>
-        </div>
-        <details class="card" id="favs"><summary>Saved messages (<span id="fav-n">0</span>)</summary><ul id="fav-list"></ul></details>
-        <a class="btn btn-ghost wa" id="wa" target="_blank" rel="noopener">I want to talk to Varun 💗</a>
-        <p class="fine" id="wa-note" hidden>Add a WhatsApp number in content.js to enable this button.</p>
-      </div>
-    </section>
-    <section class="page" id="page-hug" data-title="Hug machine">
-      <div class="wrap">
-        <h2 class="title">Emergency Hug Delivery! 🧸</h2>
-        <div class="card center"><i class="doll bob" id="hug-bear" data-doll="bear" data-fur="brown" data-acc="heart" style="--w:110px"></i>
-          <div class="msg msg-big" id="hug-msg" aria-live="polite">Press the button for one hug.</div>
-          <button class="btn btn-big" id="hug-btn">🤗 Send me a hug</button></div>
-      </div>
-    </section>
-    <section class="page" id="page-letters" data-title="Open when">
-      <div class="wrap">
-        <h2 class="title">Little letters for little moments 💌</h2>
-        <div id="letters"></div>
-      </div>
-    </section>
-    <section class="page" id="page-coupons" data-title="Coupons">
+    </section><section class="panel" id="page-coupons" data-title="Coupons">
       <div class="wrap">
         <h2 class="title">Love Coupons 🎟️</h2>
         <p class="subtitle">Invitations and playful promises, not bookings.</p>
         <div id="coupons"></div>
       </div>
-    </section>
-
-  </main>
-
-  <footer class="bottombar">
-    <button class="nav-btn" id="prev-btn">← Back</button>
-    <span class="nav-label" id="nav-label"></span>
-    <button class="nav-btn" id="next-btn">Next →</button>
-  </footer>
-
-  <script src="content.js"></script>
-  <script src="script.js"></script>
-  <script src="extra.js"></script>
-</body>
-</html>
+    </section><section class="panel" id="page-midnight"><div class="wrap">
+<h2 class="title">Midnight Relaxation 🌙</h2><p class="subtitle">Slow breaths. Nothing to solve tonight.</p>
+<div class="card center night-card"><div class="breath" id="breath" aria-hidden="true"></div>
+<p class="night-text" id="breath-txt" aria-live="polite">Tap start, then breathe with the glow.</p>
+<button class="btn btn-primary" id="breath-btn">Start breathing 🌬️</button>
+<p class="fine" style="margin-top:14px">In for 4, out for 6. Stop whenever you like.</p></div>
+<div id="voice" class="card" hidden></div></div></section></section>
+</main>
+  <script src="content.js"></script><script src="script.js"></script><script src="extra.js"></script>
+</body></html>

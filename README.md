@@ -1,7 +1,22 @@
-# Tannu's Happy Place
+# Tannu's Happy Place 3.0
 
-Open `index.html` to view. To host free: upload the folder to GitHub Pages / Netlify.
+Plain HTML/CSS/JS. No build step, no dependencies, no environment variables.
 
-- Photos: `tannu.jpg`, `tannu2.jpg`, `tannu3.jpg` (+ small face crops `face1-3.jpg`)
-- Quotes live at the top of `script.js` (plain lists of text), easy to edit.
-- Teddy bears and bunnies are drawn in code (see `dollSVG` in `script.js`), so there are no extra image files.
+## Run locally
+    cd tannus-happy-place
+    npx serve .          # or: python3 -m http.server 8000
+Then open the printed address. (Opening index.html directly works too, but offline caching only runs over http/https.)
+
+## Six pages
+Home · Feel Better · Little Love Notes · Fun & Flirty · Our Little Universe · Little Surprises.
+Every old feature lives as a tab inside one of them.
+
+## Editing
+- `content.js`: WhatsApp number (digits with country code), greetings, moods, hugs, Open-When letters, coupons, pickup lines, Would You Rather, imaginary dates, "Things I Notice" (replace the placeholder), and `voiceNotes` (empty until real recordings are added).
+- `script.js`: the original joke/compliment/quote lists, now at the top.
+- Photos: `*.webp` are used by the site; the original `*.jpg` files are kept as masters. Re-export both if you swap a photo.
+
+## Deploy to Vercel
+1. Push this folder to a GitHub repo (or run `npx vercel` inside it).
+2. In Vercel: Add New Project, import the repo, Framework Preset "Other", leave Build Command and Output Directory empty.
+3. Deploy. No environment variables needed. Bump `VERSION` in `sw.js` when you change files so phones refresh the cache.

@@ -74,5 +74,47 @@ window.TANNU = {
     { title: "One long phone call", note: "As long as you like. Seriously." },
     { title: "One custom playlist", note: "Made just for your mood." }
   ],
-  couponRedeemed: "Redeemed! This is an invitation and a playful promise, so message Varun and we'll find a time. 💗"
+  couponRedeemed: "Redeemed! This is an invitation and a playful promise, so message Varun and we'll find a time. 💗",
+  // ---- v3 additions: all editable. Nothing here claims a shared memory. ----
+  pickup: [
+    "Is your name Google? Because you have everything I've been searching for. 🔍",
+    "Do you have a Band-Aid? I just scraped my knee falling for your smile. 🩹",
+    "If you were a hot chocolate, you'd be the one with extra marshmallows. ☕",
+    "Are you an opening theme? Because I'd never skip you. 🎶",
+    "I'd say God bless you, but it looks like He already did. 🌸",
+    "Is there an airport nearby, or is that just my heart taking off? ✈️"
+  ],
+  comebacks: [
+    "Smooth. Rating it 7/10. The marshmallow bonus gets you to 8. 😏",
+    "Okay, that one worked a little. Don't let it go to your head. 🙈",
+    "Hmm. Adequate. Try again with more hot chocolate. ☕",
+    "I'll allow it. Once. 😌"
+  ],
+  wyr: [
+    ["Hot chocolate on a rainy day", "Anime marathon in a blanket fort"],
+    ["Midnight snacks and gossip", "Sunrise walk and quiet"],
+    ["Always win rock-paper-scissors", "Always pick the perfect song"],
+    ["Live inside your favourite anime", "Have an endless hot chocolate fountain"],
+    ["A surprise picnic", "A surprise movie night"],
+    ["Be a bit dramatic, a lot cute", "Be a bit cute, a lot dramatic"]
+  ],
+  wyrReact: ["Great choice. Varun is taking notes. 📝", "Interesting. Very interesting. 🧐", "Bold. I respect it. 👑", "Excellent taste, as always. ☕"],
+  dates: [
+    "A hot chocolate café with way too many marshmallows. You pick the table. ☕",
+    "A blanket fort and an anime marathon. You pick the show, snacks are covered. 🍿",
+    "A slow evening walk under the stars, with a very serious hot chocolate stop. 🌙",
+    "A rainy bookshop wander, each of us picking a book for the other. 📚",
+    "A tiny picnic with absolutely no agenda. Just good snacks and good talk. 🧺"
+  ],
+  // Things I Notice: built from lines Varun already wrote. Add real ones; entries with ph:true show as placeholders.
+  notice: [
+    { t: "Your smile", x: "It genuinely does something to people. (To me. It does something to me.)" },
+    { t: "Your laugh", x: "Your laugh is the best sound effect in the world. 🔊" },
+    { t: "Your voice", x: "Your voice is calming. Dangerous combo with that smile." },
+    { t: "Your taste", x: "Excellent taste in anime and in hot chocolate." },
+    { t: "Your heart", x: "You're not just pretty. You're the kind of pretty that comes with a good heart." },
+    { t: "Something only you do", x: "✏️ Placeholder: Varun, write one real thing you've noticed (edit `notice` in content.js).", ph: true }
+  ],
+  // Voice messages: add real recordings only, e.g. { title: "Good morning", src: "voice1.mp3" }. Empty = section stays hidden. No autoplay.
+  voiceNotes: []
 };

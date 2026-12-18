@@ -235,69 +235,100 @@
     })(last);
   }
 
-  /* ============ FALLING PETALS ============ */
-  (function petals() {
-    if (reduceMotion) return;
-    const wrap = $('#petals'), n = isSmall ? 7 : 12;
-    for (let i = 0; i < n; i++) {
-      const p = document.createElement('span');
-      p.className = 'petal';
-      const size = 9 + Math.random() * 8;
-      p.style.cssText = `left:${(Math.random() * 100) | 0}%;width:${size}px;height:${size}px;` +
-        `animation-duration:${11 + Math.random() * 9}s;animation-delay:-${(Math.random() * 18) | 0}s;--drift:${(Math.random() * 120 - 60) | 0}px`;
-      wrap.appendChild(p);
-    }
-  })();
+  /* ============ THEMED BACKGROUNDS (CSS-animated, small counts) ============ */
+  const svg = (b) => `url("data:image/svg+xml,${encodeURIComponent(b)}")`;
+  const IMG = {
+    heart: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21C5 15 2 11 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 11 19 15 12 21z" fill="#ff8fb4"/></svg>'),
+    heartL: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21C5 15 2 11 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 11 19 15 12 21z" fill="#c8afeb"/></svg>'),
+    petal: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1C20 7 21 15 12 23 3 15 4 7 12 1z" fill="#ffb3c8"/></svg>'),
+    spark: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#e9c97a"/></svg>'),
+    star: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="10" fill="#d9c4ff" opacity=".4"/></svg>'),
+    dot: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#fff" opacity=".9"/></svg>'),
+  };
+  // [className, image, count, minSize, maxSize]
+  const THEMES = {
+    home:      [['orb', null, 3, 180, 260], ['fl', 'heart', 7, 14, 26], ['tw', 'spark', 8, 10, 18]],
+    feel:      [['orb lav', null, 3, 200, 280], ['fl fall', 'petal', 8, 12, 20], ['fl', 'dot', 8, 5, 9]],
+    notes:     [['orb', null, 2, 180, 240], ['fl', 'heart', 10, 9, 15], ['tw', 'spark', 8, 10, 16]],
+    fun:       [['orb lav', null, 2, 180, 240], ['fl', 'heart', 8, 14, 26], ['fl', 'heartL', 3, 12, 20], ['tw', 'spark', 8, 10, 18]],
+    universe:  [['orb', null, 2, 180, 240], ['fl', 'dot', 9, 5, 10], ['fl fall', 'petal', 3, 12, 18], ['tw', 'spark', 5, 10, 16]],
+    surprises: [['orb lav', null, 3, 200, 280], ['fl', 'dot', 8, 5, 10], ['tw', 'star', 14, 8, 14], ['tw', 'spark', 5, 12, 18]],
+  };
+  const bgEl = $('#bg');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function setTheme(name) {
+    document.body.dataset.theme = name;
+    bgEl.querySelectorAll('.orb,.fl,.tw').forEach(n => n.remove());
+    const cut = isSmall ? 0.7 : 1;
+    (THEMES[name] || THEMES.home).forEach(([cls, img, n, lo, hi]) => {
+      for (let i = 0; i < Math.round(n * cut); i++) {
+        const e = document.createElement('span'), st = e.style;
+        e.className = cls; const sz = rnd(lo, hi);
+        if (cls.startsWith('orb')) { st.cssText = `width:${sz}px;height:${sz}px;left:${rnd(-5, 85)}%;top:${rnd(0, 80)}%;animation-duration:${rnd(14, 24)}s;animation-delay:-${rnd(0, 12)}s;opacity:${rnd(.45, .75)}`; }
+        else {
+          st.setProperty('--img', IMG[img]); st.setProperty('--s', sz + 'px'); st.setProperty('--d', rnd(cls.startsWith('tw') ? 3 : 16, cls.startsWith('tw') ? 7 : 30) + 's');
+          st.setProperty('--dl', '-' + rnd(0, 20) + 's'); st.setProperty('--x', rnd(-60, 60) + 'px'); st.setProperty('--r', rnd(-120, 120) + 'deg'); st.setProperty('--o', rnd(.35, .65));
+          st.left = rnd(2, 96) + '%'; if (cls.startsWith('tw')) st.top = rnd(4, 92) + '%';
+        }
+        bgEl.appendChild(e);
+      }
+    });
+  }
   document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
 
-  /* ============ NAVIGATION ============ */
+  /* ============ NAVIGATION: six pages, features live in tabs ============ */
   const PAGES = [
-    ['welcome', '🏠 Home'], ['needs', '💗 Need me'], ['hug', '🧸 Hug'], ['letters', '💌 Open when'], ['coupons', '🎟️ Coupons'], ['smile', '❤️ Smile'], ['compliments', '✨ Compliments'], ['laugh', '😂 Laugh Lab'],
-    ['certificate', '👑 Certificate'], ['gallery', '📸 Polaroids'], ['confidence', '💪 Confidence'], ['note', '🌸 From Varun'], ['beauty', '🌙 Moonlight'],
-    ['priorities', '🏆 Priorities'], ['secret', '⚠️ Secret'], ['jar', '🍯 Happy Jar'], ['final', '💌 Dear Tannu'],
+    ['home', '❤️', 'Home', [['welcome', 'Welcome']]],
+    ['feel', '🌷', 'Feel Better', [['needs', 'Moods 💗'], ['smile', 'Smile Station 🚨'], ['hug', 'Hug 🧸'], ['confidence', 'Confidence ✨']]],
+    ['notes', '💌', 'Love Notes', [['compliments', 'Compliments ✨'], ['letters', 'Open When 💌'], ['note', 'From Varun 🌸'], ['notice', 'Things I Notice 👀'], ['final', 'Dear Tannu 💗']]],
+    ['fun', '✨', 'Fun & Flirty', [['laugh', 'Laugh Lab 😂'], ['flirty', 'Flirty Corner 😏'], ['wyr', 'Would You Rather 🤔'], ['dates', 'Imaginary Dates 🌙'], ['priorities', 'Priority List 🏆'], ['secret', 'Secret ⚠️']]],
+    ['universe', '📸', 'Our Universe', [['gallery', 'Polaroids 📸'], ['beauty', 'Moonlight 🌙'], ['certificate', 'Queen Tannu 👑']]],
+    ['surprises', '🎁', 'Surprises', [['jar', 'Happy Jar 🍯'], ['coupons', 'Love Coupons 🎟️'], ['midnight', 'Midnight 🌙']]],
   ];
-  const menu = $('#menu'), menuBtn = $('#menu-btn'), prevBtn = $('#prev-btn'), nextBtn = $('#next-btn'), navLabel = $('#nav-label');
-  PAGES.forEach(([id, label]) => {
+  const nav = $('#nav');
+  PAGES.forEach(([id, ico, label, tabs]) => {
     const b = document.createElement('button');
-    b.textContent = label; b.dataset.go = id; b.dataset.menu = id;
-    menu.appendChild(b);
+    b.dataset.nav = id; b.innerHTML = `<i aria-hidden="true">${ico}</i><span>${label}</span>`;
+    b.addEventListener('click', () => go(id));
+    nav.appendChild(b);
+    if (tabs.length > 1) {
+      const bar = $(`#pg-${id} .tabs`);
+      bar.setAttribute('aria-label', label);
+      tabs.forEach(([pid, tl]) => {
+        const t = document.createElement('button');
+        t.className = 'tab'; t.setAttribute('role', 'tab'); t.dataset.tab = pid; t.textContent = tl;
+        t.addEventListener('click', () => go(pid));
+        bar.appendChild(t);
+      });
+    }
   });
-  let current = 'welcome';
-
-  function setMenu(open) {
-    menu.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.textContent = open ? '✕' : '☰';
-  }
-  function showPage(id, quiet) {
-    const idx = PAGES.findIndex(p => p[0] === id);
-    if (idx < 0) return;
-    if (id !== 'secret') resetSecret();
-    $('#page-' + current).classList.remove('active');
-    $('#page-' + id).classList.add('active');
-    current = id;
+  const parentOf = pid => PAGES.find(p => p[0] === pid || p[3].some(t => t[0] === pid));
+  let current = 'welcome', curPage = null;
+  const lastTab = {};
+  function go(target, quiet) {
+    const pg = parentOf(target); if (!pg) return;
+    const pid = pg[3].some(t => t[0] === target) ? target : (lastTab[pg[0]] || pg[3][0][0]);
+    if (pid !== 'secret') resetSecret();
+    if (pg[0] !== curPage) {
+      if (curPage) $('#pg-' + curPage).classList.remove('active'); $('#pg-' + pg[0]).classList.add('active');
+      curPage = pg[0]; setTheme(curPage);
+    }
+    $$('.panel.active').forEach(p => p.classList.remove('active'));
+    $('#page-' + pid).classList.add('active');
+    current = pid; lastTab[pg[0]] = pid;
+    $$('.tab').forEach(t => { const on = t.dataset.tab === pid; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    $$('#nav button').forEach(b => b.dataset.nav === curPage ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     window.scrollTo(0, 0);
-    setMenu(false);
-    $$('.menu button').forEach(b => b.classList.toggle('current', b.dataset.menu === id));
-    navLabel.textContent = `${idx + 1} / ${PAGES.length}`;
-    prevBtn.disabled = idx === 0;
-    prevBtn.textContent = idx === 0 ? '' : '← Back';
-    nextBtn.textContent = idx === PAGES.length - 1 ? '🏠 Start over' : 'Next →';
-    if (!quiet) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+    document.title = `${pg[2]} · Tannu's Happy Place 💗`;
+    if (!quiet) { try { history.replaceState(null, '', '#' + pid); } catch (e) {} }
+    document.dispatchEvent(new CustomEvent('hp:panel', { detail: pid }));
   }
-  const step = (d) => {
-    const idx = PAGES.findIndex(p => p[0] === current);
-    showPage(PAGES[(idx + d + PAGES.length) % PAGES.length][0]);
-  };
-  prevBtn.addEventListener('click', () => step(-1));
-  nextBtn.addEventListener('click', () => step(1));
-  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-  document.addEventListener('click', e => {
-    const go = e.target.closest('[data-go]');
-    if (go) { showPage(go.dataset.go); return; }
-    if (menu.classList.contains('open') && !e.target.closest('.topbar')) setMenu(false);
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+  document.addEventListener('keydown', e => {
+    const t = e.target.closest && e.target.closest('.tab'); if (!t || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const all = $$('.tab', t.parentNode), i = all.indexOf(t), n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.click(); n.focus();
   });
+  document.addEventListener('visibilitychange', () => {});
 
   /* ============ PAGE FEATURES ============ */
   // daily bits (change once per day)
@@ -555,8 +586,9 @@
   // fetch the other photos once the first screen is done
   addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 700)))(loadLazy));
 
+  window.HP = { say, burst, confetti, buzz, go, bag, jump, $, $$, reduceMotion };
   /* ============ START ============ */
   const start = location.hash.slice(1);
-  showPage(PAGES.some(p => p[0] === start) ? start : 'welcome', true);
+  go(parentOf(start) ? start : 'welcome', true);
   // keep canvas sized if the phone rotates mid-confetti is not needed: it is resized on each launch
 })();

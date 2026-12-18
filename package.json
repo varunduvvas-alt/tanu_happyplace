@@ -1,0 +1,1 @@
+{"name":"tannus-happy-place","version":"3.0.0","private":true,"description":"Tannu's Happy Place: static site, no build step.","scripts":{"start":"npx --yes serve ."}}

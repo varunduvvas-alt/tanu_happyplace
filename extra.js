@@ -76,5 +76,43 @@
   if (T.whatsappNumber) wa.href = `https://wa.me/${T.whatsappNumber}?text=${encodeURIComponent(T.whatsappText)}`;
   else { wa.removeAttribute('href'); wa.setAttribute('aria-disabled', 'true'); $('#wa-note').hidden = false; }
 
-  // PWA offline cache is intentionally skipped; manifest allows add-to-home-screen.
+
+  // ---- v3 features ----
+  const H = window.HP, bag = H.bag;
+  const nPick = bag([].concat(T.pickup, ['Are you a magician? Because whenever I see your pic, everyone else disappears. ✨'])), nCome = bag(T.comebacks), nDate = bag(T.dates), nReact = bag(T.wyrReact);
+  $('#pick-btn').addEventListener('click', e => { show($('#pick-msg'), nPick()); $('#copy-btn').hidden = true; H.burst(e.currentTarget, 5); H.buzz(); });
+  $('#comeback-btn').addEventListener('click', e => { show($('#pick-msg'), nCome()); $('#copy-btn').hidden = false; H.burst(e.currentTarget, 4); });
+  $('#copy-btn').addEventListener('click', e => { const t = $('#pick-msg').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => e.target.textContent = 'Copied ✓', () => e.target.textContent = 'Select & copy'); setTimeout(() => e.target.textContent = 'Copy 📋', 1800); });
+  $('#date-btn').addEventListener('click', e => { show($('#date-msg'), nDate()); H.burst(e.currentTarget, 5); H.buzz(); });
+  // would you rather
+  const wq = bag(T.wyr), wA = $('#wyr-a'), wB = $('#wyr-b');
+  const wNext = () => { const q = wq(); $('#wyr-q').textContent = 'Would you rather…'; wA.textContent = q[0]; wB.textContent = q[1]; wA.classList.remove('picked'); wB.classList.remove('picked'); $('#wyr-msg').textContent = ''; };
+  [wA, wB].forEach(b => b.addEventListener('click', () => { wA.classList.remove('picked'); wB.classList.remove('picked'); b.classList.add('picked'); show($('#wyr-msg'), nReact()); H.burst(b, 4); }));
+  $('#wyr-next').addEventListener('click', wNext); wNext();
+  // things I notice
+  const nw = $('#notice');
+  T.notice.forEach(n => {
+    const b = document.createElement('button'); b.className = 'notice' + (n.ph ? ' ph' : ''); b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<b></b><p></p>'; b.firstChild.textContent = n.t; b.lastChild.textContent = n.x;
+    b.firstChild.insertAdjacentHTML('beforeend', '<span aria-hidden="true">♡</span>');
+    b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', !o); b.querySelector('span').textContent = o ? '♡' : '♥'; if (!o) H.burst(b, 4); });
+    nw.appendChild(b);
+  });
+  // breathing (starts only on tap, stops when leaving)
+  let bt = null; const bb = $('#breath-btn'), bEl = $('#breath'), bTxt = $('#breath-txt');
+  const bStop = () => { clearInterval(bt); bt = null; bEl.classList.remove('go'); bb.textContent = 'Start breathing 🌬️'; bTxt.textContent = 'Tap start, then breathe with the glow.'; };
+  bb.addEventListener('click', () => {
+    if (bt) return bStop();
+    bEl.classList.add('go'); bb.textContent = 'Stop'; let ph = 0;
+    const tick = () => { bTxt.textContent = ph === 0 ? 'Breathe in… 4' : 'Breathe out slowly… 6'; ph = 1 - ph; };
+    tick(); bt = setInterval(tick, 5000);
+  });
+  document.addEventListener('hp:panel', e => { if (e.detail !== 'midnight') bStop(); });
+  // optional real voice notes (only rendered if recordings are supplied; never autoplays)
+  if (T.voiceNotes && T.voiceNotes.length) {
+    const v = $('#voice'); v.hidden = false; v.innerHTML = '<b>Voice notes 🎧</b>';
+    T.voiceNotes.forEach(n => { const a = document.createElement('audio'); a.controls = true; a.preload = 'none'; a.src = n.src; a.setAttribute('aria-label', n.title); v.append(document.createElement('br'), n.title, a); });
+  }
+  // offline support
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
