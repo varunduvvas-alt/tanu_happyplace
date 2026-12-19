@@ -601,6 +601,7 @@
     varun: ['Hi Tannu! 💗', 'hot chocolate? ☕', '*waves nervously*', 'you look great btw 😳'],
   };
   const PETS = { cat: 'purrrrr… 😻', puppy: 'happy wiggles! 🐶', panda: '*sleepy panda smile*', penguin: '*flaps happily*', fox: 'yip! more pats!', owl: 'hoo… that’s nice', bunny: '*binky!*', duck: '*happy quacks*', varun: 'okay okay… *blushes* 😳', bear: '*melts into a hug*' };
+  const NAMES = { bear: 'Teddy', bunny: 'Mr Rabbit', cat: 'Mochi', penguin: 'Lilly', duck: 'Lucy' };
   const rndOf = a => a[(Math.random() * a.length) | 0];
   let pats = 0; const patEl = $('#pal-count');
   const addPat = () => { pats++; if (patEl) patEl.textContent = `Pats given: ${pats} 💗`; };
@@ -621,7 +622,7 @@
   }
   document.addEventListener('click', e => {
     const d = e.target.closest('.doll');
-    if (d) { jump(d); burst(d, 4); buzz(); sayBubble(d, rndOf(SAYS[d.dataset.doll] || SAYS.bear)); addPat(); }
+    if (d) { const k = d.dataset.doll; jump(d); burst(d, 4); buzz(); sayBubble(d, (NAMES[k] ? NAMES[k] + ': ' : '') + rndOf(SAYS[k] || SAYS.bear)); addPat(); }
   });
   // press and hold = head pats: hearts keep coming until you let go
   let petT = null, petD = null;
