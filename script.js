@@ -490,14 +490,17 @@
     tan:      ['#e3b27a', '#fff2dd', '#f1b3a0', '#ff6f9d', '#a8683f'],
     navy:     ['#4b5a82', '#ffffff', '#ffb3c8', '#ff6f9d', '#2f3a5c'],
     owlbrown: ['#b98a5e', '#f3dfc3', '#e6b98f', '#ff6f9d', '#7e5636'],
+    yellow:   ['#ffd84d', '#fff3b0', '#ffb347', '#ff6f9d', '#e0a800'],
+    varunblue:['#5fa8d3', '#8cc5e6', '#e0a07c', '#ff6f9d', '#2a1c19'],
   };
-  const DEFAULT_FUR = { bear: 'brown', bunny: 'cream', cat: 'orange', puppy: 'tan', panda: 'white', penguin: 'navy', fox: 'orange', owl: 'owlbrown' };
+  const DEFAULT_FUR = { bear: 'brown', bunny: 'cream', cat: 'orange', puppy: 'tan', panda: 'white', penguin: 'navy', fox: 'orange', owl: 'owlbrown', duck: 'yellow', varun: 'varunblue' };
   function dollSVG(kind, acc, fur) {
     const P = PRESETS[fur] || PRESETS[DEFAULT_FUR[kind]] || PRESETS.brown;
     const f = P[0], b = P[1], ie = P[2], bow = P[3];
     const d = kind === 'panda' ? '#2b2b33' : P[4];
     const limb = kind === 'panda' ? d : f;
-    const foot = (kind === 'penguin' || kind === 'owl') ? '#ffb347' : limb;
+    const flat = kind === 'penguin' || kind === 'duck';
+    const foot = (kind === 'penguin' || kind === 'owl' || kind === 'duck') ? '#ffb347' : kind === 'varun' ? '#3a2f2c' : limb;
     const raised = acc === 'pom';
     const bunny = kind === 'bunny';
 
@@ -510,11 +513,16 @@
     if (kind === 'panda') ears = `<circle cx="30" cy="30" r="15" fill="${d}"/><circle cx="90" cy="30" r="15" fill="${d}"/>`;
     if (kind === 'owl') ears = `<path d="M26 42 L30 8 L56 24 Z" fill="${f}" stroke="${f}" stroke-width="5" stroke-linejoin="round"/><path d="M94 42 L90 8 L64 24 Z" fill="${f}" stroke="${f}" stroke-width="5" stroke-linejoin="round"/>`;
 
+    if (kind === 'duck') ears = `<path d="M55 24 Q52 8 44 10 M61 22 Q62 4 72 6 M66 25 Q74 12 82 16" stroke="${d}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    if (kind === 'varun') ears = `<circle cx="21" cy="60" r="8" fill="#e9b48c"/><circle cx="99" cy="60" r="8" fill="#e9b48c"/><circle cx="21" cy="60" r="4" fill="#d99b73"/><circle cx="99" cy="60" r="4" fill="#d99b73"/>`;
+
     // tails (drawn behind the body, they wag)
     let tail = '';
     if (kind === 'cat') tail = `<path class="tail" d="M88 134 C114 134 120 104 106 92" stroke="${f}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
     if (kind === 'puppy') tail = `<path class="tail" d="M90 130 Q112 126 108 104" stroke="${f}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     if (kind === 'fox') tail = `<g class="tail"><ellipse cx="107" cy="106" rx="13" ry="28" transform="rotate(28 107 106)" fill="${f}"/><ellipse cx="115" cy="90" rx="9" ry="10" transform="rotate(28 115 90)" fill="#fff"/></g>`;
+
+    if (kind === 'duck') tail = `<path class="tail" d="M86 128 L110 116 L100 140 Z" fill="${f}" stroke="${f}" stroke-width="4" stroke-linejoin="round"/>`;
 
     // arms
     const armL = raised
@@ -537,11 +545,11 @@
     const bellyRx = kind === 'penguin' ? 24 : 19, bellyRy = kind === 'penguin' ? 26 : 20;
     let body = `<ellipse cx="60" cy="108" rx="32" ry="32" fill="${f}"/><ellipse cx="60" cy="${kind === 'penguin' ? 114 : 112}" rx="${bellyRx}" ry="${bellyRy}" fill="${b}"/>`;
     if (kind === 'owl') body += `<path d="M48 102 q4 5 8 0 M64 102 q4 5 8 0 M56 114 q4 5 8 0 M44 116 q4 5 8 0 M68 116 q4 5 8 0" stroke="${d}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>`;
-    const feet = `<ellipse cx="42" cy="140" rx="${kind === 'penguin' ? 15 : 14}" ry="${kind === 'penguin' ? 7 : 9}" fill="${foot}"/><ellipse cx="78" cy="140" rx="${kind === 'penguin' ? 15 : 14}" ry="${kind === 'penguin' ? 7 : 9}" fill="${foot}"/>` +
-      ((kind === 'penguin' || kind === 'owl') ? '' : `<ellipse cx="42" cy="142" rx="6" ry="4" fill="${ie}"/><ellipse cx="78" cy="142" rx="6" ry="4" fill="${ie}"/>`);
+    const feet = `<ellipse cx="42" cy="140" rx="${flat ? 15 : 14}" ry="${flat ? 7 : 9}" fill="${foot}"/><ellipse cx="78" cy="140" rx="${flat ? 15 : 14}" ry="${flat ? 7 : 9}" fill="${foot}"/>` +
+      ((flat || kind === 'owl' || kind === 'varun') ? '' : `<ellipse cx="42" cy="142" rx="6" ry="4" fill="${ie}"/><ellipse cx="78" cy="142" rx="6" ry="4" fill="${ie}"/>`);
 
     // head + face
-    const head = `<circle cx="60" cy="58" r="40" fill="${f}"/>`;
+    const head = `<circle cx="60" cy="58" r="40" fill="${kind === 'varun' ? '#e9b48c' : f}"/>`;
     let face = '';
     const eyes = `<g class="eyes"><circle cx="45" cy="54" r="4.6" fill="#2a1510"/><circle cx="75" cy="54" r="4.6" fill="#2a1510"/><circle cx="46.6" cy="52.4" r="1.5" fill="#fff"/><circle cx="76.6" cy="52.4" r="1.5" fill="#fff"/></g>`;
     const cheeks = `<ellipse cx="35" cy="68" rx="7" ry="4.5" fill="#ff8fb4" opacity=".55"/><ellipse cx="85" cy="68" rx="7" ry="4.5" fill="#ff8fb4" opacity=".55"/>`;
@@ -551,6 +559,13 @@
     if (kind === 'panda') face += `<ellipse cx="45" cy="56" rx="10" ry="12" transform="rotate(-20 45 56)" fill="${d}"/><ellipse cx="75" cy="56" rx="10" ry="12" transform="rotate(20 75 56)" fill="${d}"/><circle cx="45" cy="55" r="6.4" fill="#fff"/><circle cx="75" cy="55" r="6.4" fill="#fff"/>`;
     if (kind === 'penguin') {
       face += `<ellipse cx="60" cy="68" rx="29" ry="22" fill="${b}"/>` + cheeks + eyes + `<path d="M52 64 L68 64 L60 77 Z" fill="#ffb347" stroke="#ffb347" stroke-width="2" stroke-linejoin="round"/>`;
+    } else if (kind === 'duck') {
+      face += cheeks + eyes + `<ellipse cx="60" cy="70" rx="16" ry="9" fill="#ffa63d"/><path d="M46 70 Q60 75 74 70" stroke="#d9801a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="55" cy="66" r="1.3" fill="#b8650f"/><circle cx="65" cy="66" r="1.3" fill="#b8650f"/>`;
+    } else if (kind === 'varun') {
+      face += `<ellipse cx="35" cy="68" rx="7" ry="4.5" fill="#ff8fb4" opacity=".5"/><ellipse cx="85" cy="68" rx="7" ry="4.5" fill="#ff8fb4" opacity=".5"/>` + eyes +
+        `<path d="M38 45 Q45 41 52 45 M68 45 Q75 41 82 45" stroke="#2a1c19" stroke-width="2.6" fill="none" stroke-linecap="round"/>` +
+        `<path d="M60 58 Q56 66 61 67" stroke="#c98f66" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M50 75 Q60 85 70 75" stroke="#7a3f2b" stroke-width="2.4" fill="none" stroke-linecap="round"/>` +
+        `<path d="M19 58 C13 16 44 6 60 6 C80 6 107 16 101 58 C97 44 91 34 79 30 C66 38 44 38 34 30 C25 36 21 46 19 58 Z" fill="#2a1c19"/>`;
     } else if (kind === 'owl') {
       face += `<circle cx="43" cy="56" r="15" fill="#fff6e6" stroke="${d}" stroke-width="2"/><circle cx="77" cy="56" r="15" fill="#fff6e6" stroke="${d}" stroke-width="2"/>` +
         `<g class="eyes"><circle cx="45" cy="57" r="7" fill="#2a1510"/><circle cx="75" cy="57" r="7" fill="#2a1510"/><circle cx="47.4" cy="54.6" r="2.2" fill="#fff"/><circle cx="77.4" cy="54.6" r="2.2" fill="#fff"/></g>` +
@@ -582,8 +597,10 @@
     cat: ['meow~', 'purrr 😸', 'mew mew!', 'nya~ 🐾'], puppy: ['woof woof!', 'arf! arf!', '*tail wags* 🐶', 'boop!'],
     panda: ['*munch bamboo* 🎋', 'nom nom nom', 'sleepy hug…'], penguin: ['noot noot! 🐧', '*waddle waddle*', 'brrr… hug?'],
     fox: ['yip yip! 🦊', 'wa-pa-pa-pow!', '*happy fox noises*'], owl: ['hoo hoo! 🦉', 'hoot hoot~', 'who loves Tannu? 🌙'],
+    duck: ['quack quack! 🦆', '*waddle waddle*', 'quaaack~'],
+    varun: ['Hi Tannu! 💗', 'hot chocolate? ☕', '*waves nervously*', 'you look great btw 😳'],
   };
-  const PETS = { cat: 'purrrrr… 😻', puppy: 'happy wiggles! 🐶', panda: '*sleepy panda smile*', penguin: '*flaps happily*', fox: 'yip! more pats!', owl: 'hoo… that’s nice', bunny: '*binky!*', bear: '*melts into a hug*' };
+  const PETS = { cat: 'purrrrr… 😻', puppy: 'happy wiggles! 🐶', panda: '*sleepy panda smile*', penguin: '*flaps happily*', fox: 'yip! more pats!', owl: 'hoo… that’s nice', bunny: '*binky!*', duck: '*happy quacks*', varun: 'okay okay… *blushes* 😳', bear: '*melts into a hug*' };
   const rndOf = a => a[(Math.random() * a.length) | 0];
   let pats = 0; const patEl = $('#pal-count');
   const addPat = () => { pats++; if (patEl) patEl.textContent = `Pats given: ${pats} 💗`; };

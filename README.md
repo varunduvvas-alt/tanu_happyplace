@@ -12,12 +12,12 @@ Home · Feel Better · Little Love Notes · Fun & Flirty · Our Little Universe 
 Every old feature lives as a tab inside one of them.
 
 ## Dolls
-Inline SVG plushies made in `script.js` (`dollSVG`): bear, bunny, cat, puppy, panda, penguin, fox, owl. Use `<i class="doll" data-doll="cat" data-fur="orange" data-acc="bow">` anywhere. Tap = jump + speech bubble, press and hold = head pats. Fur presets live in `PRESETS`, sounds in `SAYS`.
+Inline SVG plushies made in `script.js` (`dollSVG`): bear, bunny, cat, puppy, panda, penguin, fox, owl, duck, and a little Varun. Plush Pals = Lilly (penguin), Lucy (duck), Mr Rabbit, Varun, Mochi (cat), Teddy (bear). Use `<i class="doll" data-doll="cat" data-fur="orange" data-acc="bow">` anywhere. Tap = jump + speech bubble, press and hold = head pats. Fur presets live in `PRESETS`, sounds in `SAYS`.
 
 ## Editing
 - `content.js`: WhatsApp number (digits with country code), greetings, moods, hugs, Open-When letters, coupons, pickup lines, Would You Rather, imaginary dates, "Things I Notice" (replace the placeholder), and `voiceNotes` (empty until real recordings are added).
 - `script.js`: the original joke/compliment/quote lists, now at the top.
-- Photos: `*.webp` are used by the site; the original `*.jpg` files are kept as masters (`tannu4` and `face4` are the red-sweater photo). Re-export both if you swap a photo.
+- Photos: `*.webp` are used by the site; the original `*.jpg` files are kept as masters (`tannu5`/`tannu6` are the green lehenga photos, `face5` is the avatar crop). Re-export both if you swap a photo.
 
 ## Deploy to Vercel
 1. Push this folder to a GitHub repo (or run `npx vercel` inside it).

@@ -1,8 +1,8 @@
 /* ===== EDIT ME: all of Varun's words live here. No other file needs touching. ===== */
 window.TANNU = {
   // Put the real number with country code, digits only (e.g. "91XXXXXXXXXX"). Left empty on purpose.
-  whatsappNumber: "917396196179",
-  whatsappText: "Hey Varun 💗",
+  whatsappNumber: "",
+  whatsappText: "Hey Varun, I could use a little attention right now 🥺💗",
   greetings: {
     morning: ["Good morning, sunshine. I hope today is as lovely as you are.", "Morning, Tannu. Small reminder: water first, then world domination."],
     afternoon: ["Hey pretty girl, remember to take a little break.", "Afternoon check-in: have you eaten something nice yet?"],
@@ -113,7 +113,7 @@ window.TANNU = {
     { t: "Your voice", x: "Your voice is calming. Dangerous combo with that smile." },
     { t: "Your taste", x: "Excellent taste in anime and in hot chocolate." },
     { t: "Your heart", x: "You're not just pretty. You're the kind of pretty that comes with a good heart." },
-    { t: "Your Eyes", x: "You have The most beautiful eyes, anyone can drown in them", ph: true }
+    { t: "Something only you do", x: "✏️ Placeholder: Varun, write one real thing you've noticed (edit `notice` in content.js).", ph: true }
   ],
   // Voice messages: add real recordings only, e.g. { title: "Good morning", src: "voice1.mp3" }. Empty = section stays hidden. No autoplay.
   voiceNotes: []
