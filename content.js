@@ -113,7 +113,7 @@ window.TANNU = {
     { t: "Your voice", x: "Your voice is calming. Dangerous combo with that smile." },
     { t: "Your taste", x: "Excellent taste in anime and in hot chocolate." },
     { t: "Your heart", x: "You're not just pretty. You're the kind of pretty that comes with a good heart." },
-    { t: "Something only you do", x: "✏️ Placeholder: Varun, write one real thing you've noticed (edit `notice` in content.js).", ph: true }
+    { t: "Your Eyes", x: "A eyes ente antha unai,you make me drown in your eyes", ph: true }
   ],
   // Voice messages: add real recordings only, e.g. { title: "Good morning", src: "voice1.mp3" }. Empty = section stays hidden. No autoplay.
   voiceNotes: []
